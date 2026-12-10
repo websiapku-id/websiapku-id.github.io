@@ -1,16 +1,140 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Barbershop Fahmi - Potong Rambut Keren</title><style>body{font-family:Arial;margin:0;background:#F7F5EF}header{background:#111;color:#fff;padding:45px 20px;text-align:center}header h1{font-size:34px}header h1 span{color:#EC4899}.btn{background:#EC4899;color:#fff;padding:12px 22px;border-radius:30px;text-decoration:none;display:inline-block;font-weight:800;margin-top:12px}.wrap{max-width:700px;margin:auto;padding:20px}.card{background:#fff;padding:18px;border-radius:20px;margin:12px 0;display:flex;justify-content:space-between;align-items:center}input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:10px}#admin{display:none;background:#111;color:#fff;padding:20px;border-radius:20px;margin-top:20px}footer{background:#111;color:#888;text-align:center;padding:20px}</style></head><body>
-<header><p>✂️ BARBERSHOP FAHMI</p><h1>Potong Rambut <span>Keren,</span> Harga Anak Nongkrong!</h1><p>Buka 09.00 - 21.00 • Tanpa Antri, Booking Dulu • Free Pijat Kepala</p><a class="btn" href="https://wa.me/6281523687419?text=Halo,%20saya%20mau%20booking%20potong%20rambut">📅 Booking Sekarang</a></header>
-<div class="wrap"><h2>💈 Daftar Layanan & Harga</h2><div id="list"></div>
-<label><b>Booking Jadwal:</b></label><select id="jam"><option>10.00</option><option>13.00</option><option>16.00</option><option>19.00</option></select><a id="bookBtn" class="btn" style="background:#111;width:100%;text-align:center;box-sizing:border-box" href="#">Booking Jam Ini →</a>
-<br><br><button onclick="document.getElementById('login').style.display='block'" style="padding:10px 18px;border-radius:20px;border:1px solid #ddd;background:#fff">🔐 Login Admin</button>
-<div id="login" style="display:none;background:#fff;padding:18px;border-radius:18px;margin-top:12px"><b>Login Admin Barbershop</b><input id="pw" type="password" placeholder="Password: admin123"><button onclick="login()" class="btn">Masuk Admin</button><p id="msg"></p></div>
-<div id="admin"><h3>⚙️ Panel Admin - Barbershop</h3><input id="nama" placeholder="Layanan Baru"><input id="harga" type="number" placeholder="Harga"><button onclick="tambah()" class="btn">+ Tambah Layanan</button><p style="margin-top:12px">📦 Booking masuk ke WA.</p></div>
-<p style="text-align:center;margin-top:20px"><a href="index.html">← Kembali ke WebSiap.id</a></p></div>
-<footer>Contoh Website oleh WebSiap.id • Mau website salon seperti ini? WA 0815-2368-7419</footer>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barbershop Fahmi - Booking Via Aplikasi Kasir</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,800;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+body{background:#0F0F0F;color:#F5F5F5}
+h1,h2{font-family:'Fraunces',serif}a{text-decoration:none}
+.demoBar{background:#D6FF3F;color:#111;text-align:center;padding:10px 14px;font-size:12.5px;font-weight:800;position:sticky;top:0;z-index:300}
+.demoBar a{background:#111;color:#fff;padding:5px 12px;border-radius:20px;margin-left:6px}
+.hero{position:relative;min-height:460px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:#111;padding:40px 20px}
+.hero:before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=80') center/cover;opacity:.45}
+.hero>*{position:relative;z-index:2}
+.hero h1{font-size:48px;line-height:1.05;margin:14px 0}.hero h1 span{color:#D6FF3F}
+.hero p{max-width:600px;margin:auto;color:#DDD}
+.btn{display:inline-block;background:#D6FF3F;color:#111;padding:15px 28px;border-radius:30px;font-weight:800;margin-top:18px}
+.promo{background:#D6FF3F;text-align:center;padding:14px 16px;font-weight:800;font-size:14px;color:#111}
+.wrap{max-width:1050px;margin:auto;padding:30px 20px 60px}
+h2{font-size:34px;text-align:center;color:#fff}.sub{text-align:center;color:#999;margin:10px 0 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.card{background:#1C1C1C;border-radius:24px;overflow:hidden;border:1px solid #2A2A2A;transition:.3s}.card:hover{transform:translateY(-6px)}
+.card img{width:100%;height:200px;object-fit:cover}
+.card-body{padding:16px;text-align:center}.card-body h3{font-size:17px;color:#fff}.card-body p{font-size:13px;color:#AAA;margin:6px 0}
+.price{font-size:22px;font-weight:800;margin:8px 0;color:#D6FF3F}.price small{font-size:12px;color:#888;font-weight:400;text-decoration:line-through}
+.badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800}.laris{background:#D6FF3F;color:#111}.promoB{background:#fff;color:#111}.stok{background:#D4EDDA;color:#0A5A1A}
+.btnCard{width:100%;background:#D6FF3F;color:#111;border:0;padding:13px;border-radius:30px;font-weight:800;cursor:pointer;margin-top:10px}
+.kapster{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:20px}.kapster div{background:#1C1C1C;padding:16px;border-radius:20px;text-align:center;border:1px solid #2A2A2A}.kapster img{width:90px;height:90px;border-radius:50%;object-fit:cover;margin-bottom:10px;border:3px solid #D6FF3F}
+.kasir{background:#F5F5F5;color:#111;border-radius:28px;padding:28px 20px;margin-top:40px}
+.kasir h2{color:#111}.kasir h2 span{color:#5A7A00}
+.kasirItem{background:#fff;color:#111;padding:14px;border-radius:16px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #EDE8DD}
+.kasirItem button{border:0;background:#eee;width:32px;height:32px;border-radius:50%;font-weight:800;cursor:pointer;font-size:16px}
+.totalBox{background:#111;color:#D6FF3F;padding:18px;border-radius:18px;margin-top:16px;font-weight:800;font-size:18px;display:flex;justify-content:space-between}
+input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px}
+.struk{background:#fff;color:#111;border-radius:18px;padding:22px;margin-top:16px;text-align:center;border:2px dashed #111}
+.struk pre{white-space:pre-wrap;text-align:left;font-family:monospace;font-size:14px;line-height:1.7}
+.testi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:20px}.testi div{background:#1C1C1C;padding:20px;border-radius:20px;border:1px solid #2A2A2A;color:#F5F5F5}
+.dark{background:#1C1C1C;border-radius:28px;padding:30px 20px;text-align:center;margin-top:40px}
+footer{background:#111;color:#888;text-align:center;padding:28px 20px;font-size:13px}footer b{color:#fff}
+.kasirFloat{position:fixed;bottom:20px;right:20px;z-index:999;background:#D6FF3F;color:#111;padding:14px 20px;border-radius:50px;font-weight:800;font-size:14px;box-shadow:0 10px 25px rgba(0,0,0,.4);cursor:pointer}
+@media(max-width:700px){.hero h1{font-size:32px}.grid,.testi,.kapster{grid-template-columns:1fr}}
+</style></head><body>
+<div class="demoBar">👀 WEBSITE DEMO - Contoh Barbershop <a href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20dibuatkan%20website%20barbershop%20seperti%20Barbershop%20Fahmi">MAU DIBUATKAN? CHAT WA →</a></div>
+<div class="hero"><div>
+<span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);padding:8px 18px;border-radius:30px;font-size:12px;letter-spacing:2px;color:#FFE9A8;font-weight:700">BARBERSHOP • BUKA 09.00 - 21.00 • TANPA ANTRI</span>
+<h1>Barbershop Fahmi<br><span>Potong Rapi, Gaya Maksimal.</span></h1>
+<p>Potong rambut, cukur jenggot, creambath, semua oleh kapster berpengalaman. Pilih layanan di bawah, langsung booking di Aplikasi Kasir - tanpa WA, tanpa antri.</p>
+<a class="btn" href="#layanan">✂️ LIHAT LAYANAN ↓</a>
+</div></div>
+<div class="promo">🎉 PROMO MINGGU INI: Potong + Cuci + Pijat, Cuma Rp 45.000! • Berlaku Senin - Kamis!</div>
+
+<div class="wrap" id="layanan">
+<h2>✂️ Layanan Kami</h2><p class="sub">Foto asli, harga jujur. Klik Tambah Ke Kasir untuk booking.</p>
+<div class="grid">
+
+<div class="card"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80"><div class="card-body"><span class="badge laris">🔥 PALING LARIS</span><h3>Potong Rambut + Cuci</h3><p>Potong sesuai gaya kamu + cuci + styling. 45 menit.</p><div class="price">Rp 35.000 <small>Rp 50.000</small></div><span class="badge stok">● Ready Hari Ini</span><button class="btnCard" onclick="tambah('Potong Rambut + Cuci',35000)">➕ BOOKING DI KASIR</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d53f8e3?w=600&q=80"><div class="card-body"><span class="badge promoB">🎉 PAKET HEMAT</span><h3>Potong + Cukur Jenggot</h3><p>Potong rapi + cukur jenggot + pijat kepala ringan.</p><div class="price">Rp 45.000 <small>Rp 65.000</small></div><span class="badge stok">● Ready Hari Ini</span><button class="btnCard" onclick="tambah('Potong + Cukur Jenggot',45000)">➕ BOOKING DI KASIR</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80"><div class="card-body"><h3>Creambath + Pijat Kepala</h3><p>Creambath + pijat kepala 30 menit, bikin fresh lagi.</p><div class="price">Rp 40.000</div><span class="badge stok">● Ready Hari Ini</span><button class="btnCard" onclick="tambah('Creambath + Pijat Kepala',40000)">➕ BOOKING DI KASIR</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80"><div class="card-body"><h3>Fade / Undercut Styling</h3><p>Fade rapi, undercut, pompadour, sesuai foto referensi kamu.</p><div class="price">Rp 50.000</div><span class="badge stok">● Ready Hari Ini</span><button class="btnCard" onclick="tambah('Fade / Undercut Styling',50000)">➕ BOOKING DI KASIR</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80"><div class="card-body"><h3>Cat Rambut / Highlight</h3><p>Cat warna, highlight, bleaching. Konsultasi warna gratis.</p><div class="price">Rp 120.000</div><span class="badge stok">● Booking H-1</span><button class="btnCard" onclick="tambah('Cat Rambut / Highlight',120000)">➕ BOOKING DI KASIR</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1587909209111-5097ee578ec3?w=600&q=80"><div class="card-body"><h3>Paket Anak (di bawah 12th)</h3><p>Potong anak, sabar, cepat, tidak bikin anak takut.</p><div class="price">Rp 25.000</div><span class="badge stok">● Ready Hari Ini</span><button class="btnCard" onclick="tambah('Paket Anak',25000)">➕ BOOKING DI KASIR</button></div></div>
+
+</div>
+
+<h2 style="margin-top:40px">💈 Pilih Kapster Kamu</h2><p class="sub">Semua kapster berpengalaman 3+ tahun</p>
+<div class="kapster">
+<div><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80"><b>Mas Fahmi</b><p>⭐ 4.9 • Spesialis Fade & Undercut<br>8 tahun pengalaman</p></div>
+<div><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80"><b>Mas Andi</b><p>⭐ 4.8 • Spesialis Potong Klasik<br>5 tahun pengalaman</p></div>
+<div><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&q=80"><b>Mas Budi</b><p>⭐ 4.9 • Spesialis Anak & Creambath<br>4 tahun pengalaman</p></div>
+</div>
+
+<div class="kasir" id="kasir">
+<h2>🧾 Aplikasi Kasir - <span>Barbershop Fahmi</span></h2>
+<p style="text-align:center;color:#777;margin-top:8px">Coba tambah layanan di atas, pilih jam & kapster, lalu booking di sini!</p>
+<div id="kasirList"><p style="text-align:center;color:#888;margin:20px 0">Booking masih kosong. Pilih layanan di atas dulu ya!</p></div>
+<div id="kasirForm" style="display:none">
+<input id="namaPembeli" placeholder="Nama Kamu - Contoh: Rizky">
+<input id="tglBooking" type="date">
+<select id="jamBooking"><option value="09.00">🕘 Jam 09.00</option><option value="10.00">🕙 Jam 10.00</option><option value="11.00">🕚 Jam 11.00</option><option value="13.00">🕐 Jam 13.00</option><option value="14.00">🕑 Jam 14.00</option><option value="15.00">🕒 Jam 15.00</option><option value="16.00">🕓 Jam 16.00</option><option value="19.00">🕖 Jam 19.00</option><option value="20.00">🕗 Jam 20.00</option></select>
+<select id="kapsterPilih"><option value="Mas Fahmi">💈 Kapster: Mas Fahmi</option><option value="Mas Andi">💈 Kapster: Mas Andi</option><option value="Mas Budi">💈 Kapster: Mas Budi</option><option value="Siapa Saja">💈 Kapster: Siapa Saja (Paling Cepat)</option></select>
+<select id="metodeBayar"><option value="Tunai di Tempat">💵 Bayar Tunai di Tempat</option><option value="QRIS">📱 QRIS</option><option value="Transfer">🏦 Transfer Bank</option></select>
+<div class="totalBox"><span>TOTAL BAYAR:</span><span id="totalBayar">Rp 0</span></div>
+<button class="btn" style="width:100%;background:#111;color:#fff" onclick="bayar()">✅ BOOKING DI KASIR SEKARANG</button>
+</div>
+<div id="strukBox" class="struk" style="display:none"><h3>🧾 BOOKING BERHASIL!</h3><pre id="strukIsi"></pre><p style="font-size:13px;color:#666">Tunjukkan struk ini saat datang. Datang 5 menit sebelum jam booking ya!</p><button class="btn" style="background:#111;color:#fff" onclick="resetKasir()">✂️ BOOKING LAGI</button></div>
+</div>
+
+<h2 style="margin-top:40px">⭐ Kata Pelanggan</h2><div class="testi"><div><b>★★★★★</b><p>"Booking lewat kasir enak, tidak perlu WA. Datang langsung dipotong, tidak antri."</p><b>- Andi, Sangatta</b></div><div><b>★★★★★</b><p>"Fade-nya rapi banget! Kapsternya paham gaya yang saya mau."</p><b>- Rizky, Mahasiswa</b></div><div><b>★★★★★</b><p>"Anak saya biasanya takut potong rambut, di sini malah senang. Sabar banget."</p><b>- Ibu Sari, Muaraancalung</b></div></div>
+
+<div class="dark"><h2>Mau Punya Website Barbershop + Aplikasi Kasir Seperti Ini?</h2><p style="color:#AAA;margin:10px 0">Pelanggan booking langsung di aplikasi kasir, kamu tidak perlu balas WA satu-satu lagi.</p><a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20dibuatkan%20website%20barbershop%20+%20aplikasi%20kasir%20seperti%20Barbershop%20Fahmi">💬 MAU DIBUATKAN? CHAT WA →</a></div>
+</div>
+<footer><b>Barbershop Fahmi - WEBSITE DEMO</b><br>Contoh Website Barbershop + Aplikasi Kasir by WebSiap.id<br>Jl. Contoh No. 12, Muaraancalung • Buka 09.00 - 21.00 • © 2026</footer>
+<div class="kasirFloat" onclick="document.getElementById('kasir').scrollIntoView({behavior:'smooth'})">🧾 Kasir (<span id="jmlKasir">0</span>) • <span id="totalFloat">Rp 0</span></div>
 <script>
-let data=JSON.parse(localStorage.getItem('salon_data'))||[{n:'Potong Rambut Dewasa',h:35000},{n:'Potong Rambut Anak',h:25000},{n:'Cukur + Cuci + Pijat',h:50000},{n:'Semir Rambut / Coloring',h:80000},{n:'Creambath + Potong',h:65000}];
-function render(){document.getElementById('list').innerHTML=data.map(p=>`<div class="card"><div><b>${p.n}</b><br><span style="color:#EC4899;font-weight:800">Rp ${p.h.toLocaleString('id-ID')}</span></div><a class="btn" style="background:#111" href="https://wa.me/6281523687419?text=Halo,%20saya%20mau%20booking%20${encodeURIComponent(p.n)}">Booking</a></div>`).join('');localStorage.setItem('salon_data',JSON.stringify(data));document.getElementById('bookBtn').href='https://wa.me/6281523687419?text=Halo,%20saya%20mau%20booking%20jam%20'+document.getElementById('jam').value;}
-document.getElementById('jam').onchange=render;
-function login(){if(document.getElementById('pw').value==='admin123'){document.getElementById('admin').style.display='block';document.getElementById('msg').innerText='Berhasil login!';}else{document.getElementById('msg').innerText='Password salah!';}}
-function tambah(){let n=document.getElementById('nama').value;let h=parseInt(document.getElementById('harga').value);if(!n||!h)return alert('Isi nama & harga!');data.push({n,h});render();alert('Layanan ditambah!');}
-render();</script></body></html>
+var keranjang=[];
+function rupiah(n){return 'Rp '+n.toLocaleString('id-ID')}
+function tambah(nama,harga){
+var ada=keranjang.find(x=>x.nama==nama);
+if(ada){ada.qty++}else{keranjang.push({nama:nama,harga:harga,qty:1})}
+renderKasir();
+document.getElementById('kasir').scrollIntoView({behavior:'smooth'});
+}
+function ubahQty(i,delta){
+keranjang[i].qty+=delta;
+if(keranjang[i].qty<=0) keranjang.splice(i,1);
+renderKasir();
+}
+function renderKasir(){
+var total=0; var jml=0; var html='';
+keranjang.forEach((item,i)=>{
+var sub=item.harga*item.qty; total+=sub; jml+=item.qty;
+html+='<div class="kasirItem"><div><b>'+item.nama+'</b><br><small>'+rupiah(item.harga)+' x '+item.qty+' = '+rupiah(sub)+'</small></div><div><button onclick="ubahQty('+i+',-1)">-</button> <b>'+item.qty+'</b> <button onclick="ubahQty('+i+',1)">+</button></div></div>';
+});
+if(!keranjang.length) html='<p style="text-align:center;color:#888;margin:20px 0">Booking masih kosong. Pilih layanan di atas dulu ya!</p>';
+document.getElementById('kasirList').innerHTML=html;
+document.getElementById('totalBayar').innerText=rupiah(total);
+document.getElementById('totalFloat').innerText=rupiah(total);
+document.getElementById('jmlKasir').innerText=jml;
+document.getElementById('kasirForm').style.display=keranjang.length?'block':'none';
+}
+function bayar(){
+var nama=document.getElementById('namaPembeli').value||'Pelanggan';
+var tgl=document.getElementById('tglBooking').value||'Hari Ini';
+var jam=document.getElementById('jamBooking').value;
+var kapster=document.getElementById('kapsterPilih').value;
+var metode=document.getElementById('metodeBayar').value;
+var total=0; var isi='BARBERSHOP FAHMI\nJl. Contoh No. 12, Muaraancalung\n------------------------------\nPelanggan: '+nama+'\nTanggal: '+tgl+'\nJam: '+jam+'\nKapster: '+kapster+'\nMetode: '+metode+'\n------------------------------\n';
+keranjang.forEach(item=>{var sub=item.harga*item.qty; total+=sub; isi+=item.nama+'\n  '+rupiah(item.harga)+' x '+item.qty+' = '+rupiah(sub)+'\n';});
+isi+='------------------------------\nTOTAL: '+rupiah(total)+'\n------------------------------\nBooking berhasil!\nDatang 5 menit sebelum jam booking.';
+document.getElementById('strukIsi').innerText=isi;
+document.getElementById('strukBox').style.display='block';
+document.getElementById('kasirForm').style.display='none';
+window.scrollTo(0,document.getElementById('kasir').offsetTop);
+}
+function resetKasir(){keranjang=[];renderKasir();document.getElementById('strukBox').style.display='none';}
+</script>
+</body></html>
