@@ -1,15 +1,80 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toko Berkah Jaya - Sembako Online</title><style>body{font-family:Arial;margin:0;background:#FFF7ED}header{background:#EA580C;color:#fff;padding:45px 20px;text-align:center}header h1{font-size:34px}.btn{background:#111;color:#fff;padding:12px 22px;border-radius:30px;text-decoration:none;display:inline-block;font-weight:800;margin-top:12px}.wrap{max-width:700px;margin:auto;padding:20px}.card{background:#fff;padding:18px;border-radius:20px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 15px rgba(0,0,0,.06)}input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:10px}#admin{display:none;background:#111;color:#fff;padding:20px;border-radius:20px;margin-top:20px}footer{background:#111;color:#888;text-align:center;padding:20px;margin-top:20px}</style></head><body>
-<header><p>🛍️ TOKO BERKAH JAYA</p><h1>Sembako Murah, Antar Sampai Rumah!</h1><p>Buka 07.00 - 21.00 • Gratis Ongkir Radius 2 Km • Bayar COD / QRIS</p><a class="btn" style="background:#fff;color:#EA580C" href="https://wa.me/6281523687419?text=Halo%20Toko%20Berkah,%20saya%20mau%20pesan">💬 Pesan Via WA</a></header>
-<div class="wrap"><h2>🛒 Katalog Hari Ini</h2><div id="list"></div>
-<button onclick="document.getElementById('login').style.display='block'" style="padding:10px 18px;border-radius:20px;border:1px solid #ddd;background:#fff">🔐 Login Admin</button>
-<div id="login" style="display:none;background:#fff;padding:18px;border-radius:18px;margin-top:12px"><b>Login Admin Toko</b><input id="pw" type="password" placeholder="Password: admin123"><button onclick="login()" class="btn">Masuk Admin</button><p id="msg"></p></div>
-<div id="admin"><h3>⚙️ Panel Admin - Toko</h3><p>Disini admin bisa tambah / hapus produk. Perubahan tersimpan di HP ini.</p><input id="nama" placeholder="Nama Produk Baru, contoh: Gula 1 Kg"><input id="harga" type="number" placeholder="Harga, contoh: 15000"><button onclick="tambah()" class="btn" style="background:#EA580C">+ Tambah Produk</button><h3 style="margin-top:15px">📦 Order Masuk (Simulasi)</h3><div id="orders">Belum ada order baru. Order dari pembeli akan masuk ke WA kamu.</div></div>
-<p style="text-align:center;margin-top:20px"><a href="index.html">← Kembali ke WebSiap.id</a></p></div>
-<footer>Contoh Website oleh WebSiap.id • Mau website toko seperti ini? WA 0815-2368-7419</footer>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toko Berkah Jaya - Toko Sembako Online | Pesan Via WA</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,800;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+body{background:#FAF7F1;color:#141414}
+h1,h2{font-family:'Fraunces',serif}a{text-decoration:none}
+.demoBar{background:#141414;color:#D6FF3F;text-align:center;padding:10px 14px;font-size:12.5px;font-weight:800;position:sticky;top:0;z-index:300}
+.demoBar a{background:#D6FF3F;color:#111;padding:5px 12px;border-radius:20px;margin-left:6px}
+.hero{position:relative;min-height:480px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:#111;padding:40px 20px}
+.hero:before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=1200&q=80') center/cover;opacity:.4}
+.hero>*{position:relative;z-index:2}
+.hero h1{font-size:46px;line-height:1.05;margin:14px 0}.hero h1 span{color:#D6FF3F}
+.hero p{max-width:600px;margin:auto;color:#E5E5E5}
+.btn{display:inline-block;background:#D6FF3F;color:#111;padding:15px 28px;border-radius:30px;font-weight:800;margin-top:18px}
+.btnWA{display:inline-block;background:#25D366;color:#fff;padding:15px 28px;border-radius:30px;font-weight:800;margin-top:18px}
+.promo{background:#D6FF3F;text-align:center;padding:14px 16px;font-weight:800;font-size:14px;color:#111}
+.wrap{max-width:1050px;margin:auto;padding:30px 20px 60px}
+h2{font-size:34px;text-align:center}.sub{text-align:center;color:#888;margin:10px 0 24px}
+.kategori{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.kategori button{border:0;background:#fff;padding:12px 20px;border-radius:30px;font-weight:700;cursor:pointer;border:1px solid #EDE8DD}
+.kategori button.active{background:#141414;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.card{background:#fff;border-radius:24px;overflow:hidden;border:1px solid #EDE8DD;transition:.3s}.card:hover{transform:translateY(-6px)}
+.card img{width:100%;height:200px;object-fit:cover}
+.card-body{padding:16px;text-align:center}.card-body h3{font-size:17px}.card-body p{font-size:13px;color:#777;margin:6px 0}
+.price{font-size:22px;font-weight:800;margin:8px 0}.price small{font-size:12px;color:#888;font-weight:400;text-decoration:line-through}
+.badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800}.laris{background:#FFE9A8;color:#7A5A00}.promoB{background:#D6FF3F;color:#111}.stok{background:#D4EDDA;color:#0A5A1A}
+.btnCard{width:100%;background:#25D366;color:#fff;border:0;padding:13px;border-radius:30px;font-weight:800;cursor:pointer;margin-top:10px}
+.alur{background:#141414;color:#FAF7F1;border-radius:28px;padding:30px 20px;text-align:center;margin-top:40px}
+.alur h2{color:#fff}.alurSteps{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-top:20px;text-align:left}
+.alurSteps div{background:rgba(255,255,255,.1);padding:16px;border-radius:16px}
+.testi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:20px}.testi div{background:#fff;padding:20px;border-radius:20px;border:1px solid #EDE8DD}
+.dark{background:#141414;color:#FAF7F1;border-radius:28px;padding:30px 20px;text-align:center;margin-top:40px}
+footer{background:#141414;color:#888;text-align:center;padding:28px 20px;font-size:13px}footer b{color:#fff}
+.wa-float{position:fixed;bottom:20px;right:20px;z-index:999;background:#25D366;color:#fff;padding:12px 18px;border-radius:50px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;box-shadow:0 10px 25px rgba(0,0,0,.3)}
+@media(max-width:700px){.hero h1{font-size:32px}.grid,.testi,.alurSteps{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="demoBar">👀 WEBSITE DEMO - Contoh Toko Sembako <a href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20dibuatkan%20website%20toko%20seperti%20Toko%20Berkah%20Jaya">MAU DIBUATKAN? CHAT WA →</a></div>
+<div class="hero"><div>
+<span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);padding:8px 18px;border-radius:30px;font-size:12px;letter-spacing:2px;color:#FFE9A8;font-weight:700">TOKO SEMBAKO • BUKA SETIAP HARI 07.00 - 21.00</span>
+<h1>Toko Berkah Jaya<br><span>Lengkap, Murah, & Cepat.</span></h1>
+<p>Beras, minyak, telur, mie, kopi, sabun, semua ada. Lihat katalog di bawah, pesan via WA, bisa antar ke rumah atau ambil di toko.</p>
+<a class="btnWA" href="https://wa.me/6281523687419?text=Halo%20Toko%20Berkah%20Jaya,%20saya%20mau%20pesan">💬 PESAN VIA WA</a>
+</div></div>
+<div class="promo">🎉 PROMO HARI INI: Beli Beras 10kg, GRATIS Minyak 1 Liter! • Belanja Rp 100rb+, GRATIS Ongkir 2km!</div>
+<div class="wrap">
+<h2>🛒 Katalog Hari Ini</h2><p class="sub">Harga update hari ini. Klik Pesan, langsung masuk WA admin seperti kasir.</p>
+<div class="kategori"><button class="active">Semua</button><button>Beras & Sembako</button><button>Minyak & Telur</button><button>Mie & Kopi</button><button>Sabun & Rumah</button></div>
+<div class="grid">
+
+<div class="card"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80"><div class="card-body"><span class="badge laris">🔥 PALING LARIS</span><h3>Beras Premium 10kg</h3><p>Beras pulen, baru giling, wangi. Cocok untuk harian & warung.</p><div class="price">Rp 135.000 <small>Rp 150.000</small></div><span class="badge stok">● Stok: 24 Karung</span><button class="btnCard" onclick="pesan('Beras Premium 10kg','Rp 135.000')">💬 PESAN VIA WA</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&q=80"><div class="card-body"><span class="badge promoB">🎉 PROMO</span><h3>Minyak Goreng 2 Liter</h3><p>Minyak jernih, tidak cepat hitam. Hemat untuk masak sehari-hari.</p><div class="price">Rp 34.500 <small>Rp 38.000</small></div><span class="badge stok">● Stok: 40 Botol</span><button class="btnCard" onclick="pesan('Minyak Goreng 2 Liter','Rp 34.500')">💬 PESAN VIA WA</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?w=600&q=80"><div class="card-body"><span class="badge laris">🔥 LARIS</span><h3>Telur Ayam 1kg (16 Butir)</h3><p>Telur segar, baru datang tiap pagi dari peternak lokal.</p><div class="price">Rp 28.000</div><span class="badge stok">● Stok: 15kg Hari Ini</span><button class="btnCard" onclick="pesan('Telur Ayam 1kg','Rp 28.000')">💬 PESAN VIA WA</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=80"><div class="card-body"><h3>Mie Instan Goreng (1 Dus)</h3><p>Isi 40 bungkus, rasa lengkap. Cocok untuk stok warung & kos.</p><div class="price">Rp 108.000</div><span class="badge stok">● Stok: 12 Dus</span><button class="btnCard" onclick="pesan('Mie Instan Goreng 1 Dus','Rp 108.000')">💬 PESAN VIA WA</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80"><div class="card-body"><h3>Kopi Bubuk Asli 250gr</h3><p>Kopi robusta asli, digiling fresh. Wangi, tidak pahit.</p><div class="price">Rp 32.000</div><span class="badge stok">● Stok: 20 Bungkus</span><button class="btnCard" onclick="pesan('Kopi Bubuk Asli 250gr','Rp 32.000')">💬 PESAN VIA WA</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600&q=80"><div class="card-body"><h3>Sabun Cuci Piring + Spons</h3><p>Paket hemat, bersih kesat, tidak bikin tangan kering.</p><div class="price">Rp 18.500</div><span class="badge stok">● Stok: 30 Paket</span><button class="btnCard" onclick="pesan('Sabun Cuci Piring + Spons','Rp 18.500')">💬 PESAN VIA WA</button></div></div>
+
+</div>
+
+<div class="alur"><h2>📲 Cara Pesan - 1 Menit Jadi!</h2><p style="color:#AAA;margin-top:8px">Tidak ada keranjang, tidak ada checkout. Semua lewat WA.</p><div class="alurSteps"><div><b>1. Pilih</b><p>Pilih produk di atas, klik Pesan Via WA.</p></div><div><b>2. Chat WA</b><p>WA langsung kebuka, pesan sudah terisi nama & harga.</p></div><div><b>3. Admin Cek</b><p>Admin cek stok di aplikasi kasir, konfirmasi total.</p></div><div><b>4. Antar / Ambil</b><p>Bayar transfer / QRIS / tunai. Bisa antar atau ambil di toko.</p></div></div></div>
+
+<h2 style="margin-top:40px">⭐ Kata Pelanggan</h2><div class="testi"><div><b>★★★★★</b><p>"Pesan lewat WA langsung dibalas, 30 menit sudah diantar. Berasnya bagus, tidak apek."</p><b>- Ibu Sari, Muaraancalung</b></div><div><b>★★★★★</b><p>"Harga di website sama persis dengan di toko. Tidak takut ditipu, jujur."</p><b>- Pak Andi, Sangatta</b></div><div><b>★★★★★</b><p>"Buat stok warung saya, tinggal WA aja, langsung dicatat kasir, struk dikirim WA. Enak!"</p><b>- Ibu Dewi, Pemilik Warung</b></div></div>
+
+<div class="dark"><h2>Mau Punya Website Toko Seperti Ini?</h2><p style="color:#AAA;margin:10px 0">Pelanggan lihat katalog, pesan via WA, kamu catat di aplikasi kasir. Gampang!</p><a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20dibuatkan%20website%20toko%20seperti%20Toko%20Berkah%20Jaya">💬 MAU DIBUATKAN? CHAT WA →</a></div>
+</div>
+<footer><b>Toko Berkah Jaya - WEBSITE DEMO</b><br>Contoh Website Toko by WebSiap.id | Order Via WA + Aplikasi Kasir<br>Jl. Contoh No. 12, Muaraancalung • Buka 07.00 - 21.00 • © 2026</footer>
+<a class="wa-float" href="https://wa.me/6281523687419?text=Halo%20Toko%20Berkah%20Jaya,%20saya%20mau%20pesan">💬 Pesan Via WA</a>
 <script>
-let data = JSON.parse(localStorage.getItem('toko_data')) || [{n:'Beras Premium 5 Kg',h:65000},{n:'Minyak Goreng 2 Liter',h:36000},{n:'Gula Pasir 1 Kg',h:16000},{n:'Telur Ayam 1 Kg',h:28000},{n:'Mie Instan 1 Dus',h:105000},{n:'Kopi Bubuk 250gr',h:22000}];
-function render(){document.getElementById('list').innerHTML=data.map((p,i)=>`<div class="card"><div><b>${p.n}</b><br><span style="color:#EA580C;font-weight:800">Rp ${p.h.toLocaleString('id-ID')}</span></div><a class="btn" href="https://wa.me/6281523687419?text=Halo,%20saya%20mau%20pesan%20${encodeURIComponent(p.n)}%20Rp%20${p.h}">Pesan</a></div>`).join('');localStorage.setItem('toko_data',JSON.stringify(data));}
-function login(){if(document.getElementById('pw').value==='admin123'){document.getElementById('admin').style.display='block';document.getElementById('msg').innerText='Berhasil login!';}else{document.getElementById('msg').innerText='Password salah! Coba admin123';}}
-function tambah(){let n=document.getElementById('nama').value;let h=parseInt(document.getElementById('harga').value);if(!n||!h)return alert('Isi nama & harga!');data.push({n,h});render();alert('Produk ditambah!');}
-render();
-</script></body></html>
+function pesan(nama,harga){
+var pesan="Halo Toko Berkah Jaya, saya mau PESAN:\n\n🛒 "+nama+"\n💰 Harga: "+harga+"\n\nApakah stoknya masih ada? Total + ongkir berapa? Mau antar / ambil di toko.";
+window.open("https://wa.me/6281523687419?text="+encodeURIComponent(pesan));
+}
+</script>
+</body></html>
