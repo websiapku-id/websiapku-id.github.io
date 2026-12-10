@@ -4,78 +4,159 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JASA BIKIN WEBSITE - Untuk Semua Usaha | Fahmi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f8f9fa;color:#222}
-header{background:#0f172a;color:#fff;padding:50px 20px;text-align:center}
-header h1{font-size:32px;line-height:1.2}
-header h1 span{color:#22c55e}
-header p{margin:15px 0 25px;opacity:.9}
-.btn{display:inline-block;padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin:5px}
-.btn-wa{background:#25D366;color:#fff}
-.btn-putih{background:#fff;color:#0f172a}
-section{max-width:900px;margin:auto;padding:30px 20px}
-h2{text-align:center;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.card{background:#fff;padding:20px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,.08);text-align:center}
-.card b{font-size:18px}
-.card p{font-size:14px;margin-top:8px;color:#555}
-.harga{background:#0f172a;color:#fff;border-radius:15px;padding:25px;text-align:center}
-.harga h3{font-size:28px;color:#22c55e}
-.porto{background:#fff;border-radius:15px;padding:20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-footer{background:#0f172a;color:#fff;text-align:center;padding:25px;font-size:14px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}header h1{font-size:26px}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+body{background:#f6f7ff;color:#1e1e2e}
+header{background:linear-gradient(135deg,#6d28d9,#2563eb 60%,#06b6d4);color:#fff;padding:60px 20px 70px;text-align:center;border-radius:0 0 35px 35px;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;width:300px;height:300px;background:rgba(255,255,255,.15);border-radius:50%;top:-100px;right:-80px}
+header:after{content:"";position:absolute;width:200px;height:200px;background:rgba(255,255,255,.12);border-radius:50%;bottom:-80px;left:-60px}
+.badge{display:inline-block;background:rgba(255,255,255,.22);backdrop-filter:blur(5px);padding:8px 16px;border-radius:30px;font-size:13px;font-weight:700;letter-spacing:.5px}
+header h1{font-size:38px;line-height:1.15;margin:18px 0 12px;position:relative;z-index:2}
+header h1 span{color:#fde047}
+header p{opacity:.92;line-height:1.6;position:relative;z-index:2}
+.btn{display:inline-block;padding:15px 26px;border-radius:50px;text-decoration:none;font-weight:800;margin:8px 5px;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:#22c55e;color:#fff}
+.btn-putih{background:#fff;color:#1e1e2e}
+.stats{display:flex;justify-content:center;gap:15px;margin-top:25px;position:relative;z-index:2;flex-wrap:wrap}
+.stats div{background:rgba(255,255,255,.18);padding:12px 18px;border-radius:15px;text-align:center}
+.stats b{font-size:20px;display:block}
+.stats span{font-size:12px;opacity:.9}
+section{max-width:950px;margin:auto;padding:35px 20px}
+h2{text-align:center;font-size:28px;margin-bottom:8px}
+.sub{text-align:center;color:#666;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.card{background:#fff;padding:24px 18px;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.06);text-align:center;transition:.2s;border:1px solid #eee}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 25px rgba(109,40,217,.15)}
+.card .icon{font-size:42px;margin-bottom:10px}
+.card b{font-size:17px}
+.card p{font-size:14px;color:#666;margin-top:8px;line-height:1.5}
+.harga-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.harga-card{background:#fff;border-radius:22px;padding:28px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.06);position:relative;border:2px solid #eee}
+.harga-card.popular{background:#1e1e2e;color:#fff;border-color:#1e1e2e;transform:scale(1.02)}
+.tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#facc15;color:#111;font-size:12px;font-weight:800;padding:5px 12px;border-radius:20px}
+.harga-card h3{font-size:32px;color:#6d28d9;margin:10px 0}
+.harga-card.popular h3{color:#fde047}
+.harga-card ul{list-style:none;text-align:left;margin:15px 0;line-height:2;font-size:14px}
+.porto{background:#fff;border-radius:25px;padding:25px;box-shadow:0 6px 20px rgba(0,0,0,.06);display:flex;gap:20px;align-items:center}
+.porto-img{width:48%;background:linear-gradient(135deg,#6d28d9,#06b6d4);color:#fff;border-radius:18px;padding:30px 20px;text-align:center}
+.porto-img b{font-size:22px}
+.testi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.testi div{background:#fff;padding:20px;border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.testi p{font-size:14px;line-height:1.6;color:#444}
+.testi b{font-size:14px}
+.stars{color:#f59e0b;margin-bottom:8px}
+.cta{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;border-radius:25px;padding:35px 20px;text-align:center}
+  footer{background:#111;text-align:center;color:#aaa;padding:30px 20px;font-size:14px;line-height:1.8}
+footer b{color:#fff}
+@media(max-width:700px){.grid,.testi,.harga-wrap{grid-template-columns:1fr}header h1{font-size:29px}.porto{flex-direction:column}.porto-img{width:100%}}
 </style>
 </head>
 <body>
+
 <header>
-<p>⭐ JASA BIKIN WEBSITE - MURAH & CEPAT JADI</p>
+<span class="badge">✨ JASA BIKIN WEBSITE • MURAH • CEPAT JADI • TERPERCAYA</span>
 <h1>Punya Usaha?<br><span>Buatkan Website-nya!</span><br>Biar Kelihatan Profesional</h1>
-<p>Untuk Kos, Toko, Kuliner, Jasa, Travel & Semua Usaha.<br>Jadi dalam 1-3 Hari. Bisa Di-install Jadi Aplikasi HP.</p>
+<p>Untuk Kos, Toko, Kuliner, Jasa, Travel & Semua Usaha.<br>Jadi 1-3 Hari. Bisa Di-install Jadi Aplikasi HP.</p>
 <a class="btn btn-wa" href="https://wa.me/6281523687419?text=Halo%20Fahmi,%20saya%20mau%20dibuatkan%20website%20untuk%20usaha%20saya">💬 MAU DIBUATKAN? CHAT WA</a>
 <a class="btn btn-putih" href="#karya">👇 LIHAT CONTOH KARYA</a>
+<div class="stats">
+<div><b>1-3 Hari</b><span>Proses Pengerjaan</span></div>
+<div><b>Rp 150rb</b><span>Harga Mulai</span></div>
+<div><b>100%</b><span>Bisa Di-install di HP</span></div>
+</div>
 </header>
+
 <section>
-<h2>Website Untuk Usaha Apa Saja?</h2>
+<h2>Website Untuk Usaha Apa Saja? 🏪</h2>
+<p class="sub">Pilih usaha kamu, semua bisa dibuatkan website-nya</p>
 <div class="grid">
-<div class="card"><b>🏠 Kos / Kontrakan</b><p>Daftar kamar, harga, foto, lokasi, tombol WA. Biar penyewa gampang booking.</p></div>
-<div class="card"><b>🛍️ Toko / Olshop</b><p>Katalog produk, harga, keranjang WA. Jualan 24 jam tanpa tutup.</p></div>
-<div class="card"><b>🍜 Kuliner / Cafe</b><p>Menu, foto makanan, alamat, jam buka. Pelanggan langsung pesan via WA.</p></div>
-<div class="card"><b>✂️ Jasa / Salon / Bengkel</b><p>Daftar layanan, harga, testimoni. Pelanggan percaya sebelum datang.</p></div>
-<div class="card"><b>✈️ Travel / Rental</b><p>Paket, jadwal, harga, galeri. Booking langsung dari HP.</p></div>
-<div class="card"><b>🏫 Sekolah / Profil Usaha</b><p>Profil, visi, program, pendaftaran. Kelihatan resmi & terpercaya.</p></div>
+<div class="card"><div class="icon">🏠</div><b>Kos / Kontrakan</b><p>Daftar kamar, harga, foto, lokasi & tombol WA. Penyewa gampang booking.</p></div>
+<div class="card"><div class="icon">🛍️</div><b>Toko / Olshop</b><p>Katalog produk, harga, order via WA. Jualan 24 jam tanpa tutup.</p></div>
+<div class="card"><div class="icon">🍜</div><b>Kuliner / Cafe</b><p>Menu, foto makanan, alamat, jam buka. Pelanggan langsung pesan.</p></div>
+<div class="card"><div class="icon">✂️</div><b>Jasa / Salon / Bengkel</b><p>Daftar layanan, harga, testimoni. Pelanggan percaya sebelum datang.</p></div>
+<div class="card"><div class="icon">✈️</div><b>Travel / Rental</b><p>Paket, jadwal, harga, galeri. Booking langsung dari HP.</p></div>
+<div class="card"><div class="icon">🏫</div><b>Sekolah / Profil Usaha</b><p>Profil, visi, program, pendaftaran. Kelihatan resmi & terpercaya.</p></div>
 </div>
 </section>
+
 <section>
-<div class="harga">
-<p>💰 HARGA TRANSPARAN - TANPA BIAYA SEMBUNYI</p>
-<h3>Mulai Rp 150.000</h3>
-<p style="margin:10px 0">Website 1 Halaman + Tombol WA + Bisa Di-install di HP<br>Versi Lengkap (Banyak Halaman) : Rp 250.000</p>
-<a class="btn btn-wa" href="https://wa.me/6281523687419?text=Halo%20Fahmi,%20saya%20mau%20tanya%20harga%20website">TANYA HARGA DI WA →</a>
+<h2>Pilih Paket Sesuai Budget Kamu 💰</h2>
+<p class="sub">Harga transparan, tanpa biaya sembunyi. Bayar sekali, website jadi milik kamu.</p>
+<div class="harga-wrap">
+<div class="harga-card">
+<b>🌱 PAKET HEMAT</b>
+<h3>Rp 150.000</h3>
+<p style="color:#666;font-size:14px">Untuk usaha yang baru mulai</p>
+<ul>
+<li>✅ Website 1 Halaman</li>
+<li>✅ Profil + Foto Usaha</li>
+<li>✅ Tombol WhatsApp</li>
+<li>✅ Bisa Di-install di HP</li>
+<li>✅ Jadi 1-3 Hari</li>
+</ul>
+<a class="btn btn-putih" style="background:#111;color:#fff" href="https://wa.me/6281523687419?text=Halo%20Fahmi,%20saya%20mau%20Paket%20Hemat%20150rb">PILIH PAKET HEMAT →</a>
+</div>
+<div class="harga-card popular">
+<span class="tag">🔥 PALING LARIS</span>
+<b>🚀 PAKET LENGKAP</b>
+<h3>Rp 250.000</h3>
+<p style="opacity:.8;font-size:14px">Untuk usaha yang mau kelihatan premium</p>
+<ul>
+<li>✅ Semua di Paket Hemat</li>
+<li>✅ Banyak Halaman (Katalog / Menu)</li>
+<li>✅ Galeri Foto + Testimoni</li>
+<li>✅ Peta Lokasi Google Maps</li>
+<li>✅ Desain Premium Aesthetic</li>
+</ul>
+<a class="btn btn-wa" href="https://wa.me/6281523687419?text=Halo%20Fahmi,%20saya%20mau%20Paket%20Lengkap%20250rb">PILIH PAKET LENGKAP →</a>
+</div>
 </div>
 </section>
+
 <section id="karya">
-<h2>Contoh Karya Yang Sudah Jadi</h2>
+<h2>Contoh Karya Yang Sudah Jadi 🎨</h2>
+<p class="sub">Ini contoh nyata, bukan template asal-asalan</p>
 <div class="porto">
-<b>🏠 Website Kos Hidayah - Muaraancalung</b>
-<p style="font-size:14px;color:#555;margin-top:5px">Contoh untuk usaha Kos. Usaha kamu juga bisa dibuatkan seperti ini, dengan nama & foto usaha kamu sendiri.</p>
-<p style="margin:15px 0">✅ Daftar Kamar & Harga ✅ Foto Kos ✅ Lokasi ✅ Tombol WA ✅ Bisa Di-install Jadi Aplikasi</p>
-<a class="btn btn-wa" href="https://wa.me/6281523687419?text=Halo%20Fahmi,%20saya%20mau%20dibuatkan%20website%20seperti%20Kos%20Hidayah">SAYA MAU SEPERTI INI →</a>
+<div class="porto-img">
+<div style="font-size:50px">🏠</div>
+<b>KOS HIDAYAH</b>
+<p style="opacity:.9;margin-top:8px">Muaraancalung, Kaltim<br>Website Kos + Aplikasi HP</p>
+</div>
+<div style="flex:1;text-align:left">
+<b style="font-size:19px">Website Kos Hidayah - Muaraancalung</b>
+<p style="color:#666;margin:10px 0;line-height:1.6;font-size:14px">Contoh untuk usaha Kos. Usaha kamu juga bisa dibuatkan seperti ini, dengan nama & foto usaha kamu sendiri.</p>
+<p style="font-size:14px;line-height:2">✅ Daftar Kamar & Harga<br>✅ Foto Kos & Fasilitas<br>✅ Lokasi & Tombol WA<br>✅ Bisa Di-install Jadi Aplikasi</p>
+<a class="btn btn-wa" style="margin-left:0" href="https://wa.me/6281523687419?text=Halo%20Fahmi,%20saya%20mau%20dibuatkan%20website%20seperti%20Kos%20Hidayah">SAYA MAU SEPERTI INI →</a>
+</div>
 </div>
 </section>
+
 <section>
-<h2>Kenapa Pesan Ke Fahmi?</h2><div class="grid">
-<div class="card"><b>⚡ Cepat Jadi</b><p>1-3 hari sudah bisa dipakai, tidak nunggu berminggu-minggu.</p></div>
-<div class="card"><b>📱 Tampil di HP</b><p>Enak dibuka di HP, bisa di-install jadi aplikasi.</p></div>
-<div class="card"><b>💬 Langsung WA</b><p>Pelanggan klik tombol, langsung chat ke WA kamu.</p></div>
-<div class="card"><b>💰 Harga UMKM</b><p>Mulai 150rb, cocok untuk usaha kecil yang baru mulai.</p></div>
+<h2>Kata Mereka Yang Sudah Buat 🗣️</h2>
+<p class="sub">Testimoni dari pemilik usaha</p>
+<div class="testi">
+<div><div class="stars">⭐⭐⭐⭐⭐</div><p>"Awalnya cuma iseng buat website kos, ternyata banyak yang chat dari Google. Kos jadi cepat penuh!"</p><br><b>- Pemilik Kos Hidayah, Muaraancalung</b></div>
+<div><div class="stars">⭐⭐⭐⭐⭐</div><p>"Harganya murah, jadinya cepat. Toko saya sekarang kelihatan profesional, pelanggan lebih percaya."</p><br><b>- Pemilik Toko, Sangatta</b></div>
+<div><div class="stars">⭐⭐⭐⭐⭐</div><p>"Menu cafe saya sekarang bisa dilihat orang dari HP. Banyak yang pesan lewat WA langsung dari website."</p><br><b>- Pemilik Cafe, Samarinda</b></div>
 </div>
 </section>
+
+<section>
+<div class="cta">
+<h2 style="color:#fff">Masih Ragu? Tanya Dulu Gratis! 💬</h2>
+<p style="margin:12px 0 20px;opacity:.9">Ceritakan usaha kamu, saya kasih saran desain terbaiknya. Tanpa harus langsung pesan.</p>
+<a class="btn btn-wa" href="https://wa.me/6281523687419?text=Halo%20Fahmi,%20saya%20mau%20konsultasi%20gratis%20tentang%20website%20usaha%20saya">💬 KONSULTASI GRATIS DI WA</a>
+</div>
+</section>
+
 <footer>
-<b>JASA BIKIN WEBSITE - FAHMI</b><br>
-Melayani Semua Usaha di Indonesia<br><br>
+<b style="font-size:16px">JASA BIKIN WEBSITE - FAHMI</b><br>
+Melayani Semua Usaha di Seluruh Indonesia<br>
 <a style="color:#25D366;font-weight:bold" href="https://wa.me/6281523687419">Chat WA : 0815-2368-7419</a><br>
 Lokasi : Muaraancalung, Kalimantan Timur
 </footer>
+
 </body>
 </html>
