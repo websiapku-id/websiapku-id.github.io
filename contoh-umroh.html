@@ -1,18 +1,132 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Travel Umroh Berkah - Umroh Nyaman</title><style>body{font-family:Arial;margin:0;background:#F7F5EF}header{background:#0F2A1D;color:#fff;padding:50px 20px;text-align:center}header h1{font-size:32px}header h1 span{color:#C9A86A}.btn{background:#D6FF3F;color:#111;padding:13px 24px;border-radius:30px;text-decoration:none;display:inline-block;font-weight:800;margin-top:12px}.wrap{max-width:750px;margin:auto;padding:20px}.card{background:#fff;padding:20px;border-radius:22px;margin:14px 0}input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:10px}#admin{display:none;background:#111;color:#fff;padding:20px;border-radius:20px;margin-top:20px}footer{background:#0B0B0D;color:#888;text-align:center;padding:20px}</style></head><body>
-<header><p>🕋 TRAVEL UMROH BERKAH • RESMI & TERPERCAYA</p><h1>Umroh Nyaman, Ibadah Tenang,<br><span>Harga Jujur Tanpa Biaya Tersembunyi</span></h1><p>Keberangkatan Setiap Bulan • Pembimbing Berpengalaman • Hotel Dekat Masjidil Haram</p><a class="btn" href="https://wa.me/6281523687419?text=Halo,%20saya%20mau%20tanya%20paket%20Umroh">💬 Konsultasi Gratis</a></header>
-<div class="wrap"><h2>⭐ Paket Umroh Pilihan</h2><div id="list"></div>
-<h2>📅 Cek Jadwal & Daftar</h2><div class="card"><label>Nama Lengkap</label><input id="namaJ" placeholder="Nama sesuai KTP"><label>Pilih Paket</label><select id="paketJ"><option>Umroh Reguler 9 Hari</option><option>Umroh Plus Turki 12 Hari</option><option>Umroh VIP 9 Hari</option></select><label>Bulan Keberangkatan</label><select id="bulan"><option>Januari 2027</option><option>Februari 2027</option><option>Maret 2027</option><option>Ramadhan 2027</option></select><a id="daftarBtn" class="btn" style="background:#0F2A1D;color:#fff;width:100%;text-align:center;box-sizing:border-box" href="#">Daftar Paket Ini →</a></div>
-<h2>💬 Testimoni Jamaah</h2><div class="card"><p>"Alhamdulillah, dari berangkat sampai pulang dibimbing terus. Hotelnya dekat banget!"<br><b>- Ibu Hj. Fatimah, Samarinda ⭐⭐⭐⭐⭐</b></p><p>"Pelayanannya ramah, harganya jelas, tidak ada biaya tambahan tiba-tiba."<br><b>- Pak H. Ahmad, Bontang ⭐⭐⭐⭐⭐</b></p></div>
-<button onclick="document.getElementById('login').style.display='block'" style="padding:10px 18px;border-radius:20px;border:1px solid #ddd;background:#fff">🔐 Login Admin Travel</button>
-<div id="login" style="display:none;background:#fff;padding:18px;border-radius:18px;margin-top:12px"><b>Login Admin Travel</b><input id="pw" type="password" placeholder="Password: admin123"><button onclick="login()" class="btn">Masuk Admin</button><p id="msg"></p></div>
-<div id="admin"><h3>⚙️ Panel Admin - Travel Umroh</h3><p>Admin bisa tambah paket baru, ganti harga, dan lihat pendaftar.</p><input id="nama" placeholder="Nama Paket Baru"><input id="harga" type="number" placeholder="Harga Paket"><button onclick="tambah()" class="btn">+ Tambah Paket</button><p style="margin-top:12px">📦 Pendaftar baru masuk ke WA Admin.</p></div>
-<p style="text-align:center;margin-top:20px"><a href="index.html">← Kembali ke WebSiap.id</a></p></div>
-<footer>Contoh Website oleh WebSiap.id • Mau website umroh seperti ini? WA 0815-2368-7419</footer>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Umroh Berkah - Daftar Via Aplikasi Kasir</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,800;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+body{background:#FDFBF3;color:#141414}
+h1,h2{font-family:'Fraunces',serif}a{text-decoration:none}
+.demoBar{background:#0A2A12;color:#FFD700;text-align:center;padding:10px 14px;font-size:12.5px;font-weight:800;position:sticky;top:0;z-index:300}
+.demoBar a{background:#FFD700;color:#111;padding:5px 12px;border-radius:20px;margin-left:6px}
+.hero{position:relative;min-height:480px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:#111;padding:40px 20px}
+.hero:before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1565019011521-b0575cbb57c8?w=1200&q=80') center/cover;opacity:.45}
+.hero>*{position:relative;z-index:2}
+.hero h1{font-size:46px;line-height:1.05;margin:14px 0}.hero h1 span{color:#FFD700}
+.hero p{max-width:620px;margin:auto;color:#E5E5E5}
+.btn{display:inline-block;background:#FFD700;color:#111;padding:15px 28px;border-radius:30px;font-weight:800;margin-top:18px}
+.promo{background:#FFD700;text-align:center;padding:14px 16px;font-weight:800;font-size:14px;color:#111}
+.wrap{max-width:1050px;margin:auto;padding:30px 20px 60px}
+h2{font-size:34px;text-align:center;color:#0A2A12}.sub{text-align:center;color:#888;margin:10px 0 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.card{background:#fff;border-radius:24px;overflow:hidden;border:1px solid #EDE8DD;transition:.3s}.card:hover{transform:translateY(-6px)}
+.card img{width:100%;height:200px;object-fit:cover}
+.card-body{padding:16px;text-align:center}.card-body h3{font-size:17px;color:#0A2A12}.card-body p{font-size:13px;color:#777;margin:6px 0}
+.price{font-size:22px;font-weight:800;margin:8px 0;color:#0A2A12}.price small{font-size:12px;color:#888;font-weight:400;text-decoration:line-through}
+.badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800}.laris{background:#FFD700;color:#111}.promoB{background:#D6FF3F;color:#111}.stok{background:#D4EDDA;color:#0A5A1A}
+.btnCard{width:100%;background:#0A2A12;color:#fff;border:0;padding:13px;border-radius:30px;font-weight:800;cursor:pointer;margin-top:10px}
+.jadwal{background:#0A2A12;color:#fff;border-radius:28px;padding:28px 20px;text-align:center;margin-top:40px}
+.jadwal h2{color:#FFD700}.jadwalGrid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-top:20px;text-align:left}
+.jadwalGrid div{background:rgba(255,255,255,.1);padding:16px;border-radius:16px}
+.kasir{background:#fff;color:#111;border-radius:28px;padding:28px 20px;margin-top:40px;border:2px solid #FFD700;box-shadow:0 10px 25px rgba(0,0,0,.06)}
+.kasir h2{color:#0A2A12}.kasir h2 span{color:#A86A00}
+.kasirItem{background:#FFFBF0;color:#111;padding:14px;border-radius:16px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #EDE8DD}
+.kasirItem button{border:0;background:#eee;width:32px;height:32px;border-radius:50%;font-weight:800;cursor:pointer;font-size:16px}
+.totalBox{background:#0A2A12;color:#FFD700;padding:18px;border-radius:18px;margin-top:16px;font-weight:800;font-size:18px;display:flex;justify-content:space-between}
+input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px}
+.struk{background:#FFFBF0;color:#111;border-radius:18px;padding:22px;margin-top:16px;text-align:center;border:2px dashed #0A2A12}
+.struk pre{white-space:pre-wrap;text-align:left;font-family:monospace;font-size:14px;line-height:1.7}
+.testi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:20px}.testi div{background:#fff;padding:20px;border-radius:20px;border:1px solid #EDE8DD}
+.dark{background:#0A2A12;color:#fff;border-radius:28px;padding:30px 20px;text-align:center;margin-top:40px}
+footer{background:#0A2A12;color:#AAA;text-align:center;padding:28px 20px;font-size:13px}footer b{color:#fff}
+.kasirFloat{position:fixed;bottom:20px;right:20px;z-index:999;background:#0A2A12;color:#FFD700;padding:14px 20px;border-radius:50px;font-weight:800;font-size:14px;box-shadow:0 10px 25px rgba(0,0,0,.3);cursor:pointer;border:2px solid #FFD700}
+@media(max-width:700px){.hero h1{font-size:32px}.grid,.testi,.jadwalGrid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="demoBar">👀 WEBSITE DEMO - Contoh Travel Umroh <a href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20dibuatkan%20website%20travel%20seperti%20Travel%20Umroh%20Berkah">MAU DIBUATKAN? CHAT WA →</a></div>
+<div class="hero"><div>
+<span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);padding:8px 18px;border-radius:30px;font-size:12px;letter-spacing:2px;color:#FFE9A8;font-weight:700">TRAVEL UMROH RESMI • BERIZIN • BERANGKAT SETIAP BULAN</span>
+<h1>Travel Umroh Berkah<br><span>Ibadah Tenang, Pelayanan Amanah.</span></h1>
+<p>Paket umroh lengkap: tiket, hotel, visa, pembimbing, manasik. Pilih paket di bawah, langsung daftar di Aplikasi Kasir - tanpa WA, tanpa ribet.</p>
+<a class="btn" href="#paket">🕋 LIHAT PAKET ↓</a>
+</div></div>
+<div class="promo">🎉 PROMO: Daftar 2 Orang, GRATIS 1 Koper + Perlengkapan Umroh! • Kuota Terbatas Setiap Keberangkatan!</div>
+
+<div class="wrap" id="paket">
+<h2>🕋 Paket Umroh 2026</h2><p class="sub">Harga jujur, sudah termasuk semua. Klik Daftar Di Kasir untuk daftar.</p>
+<div class="grid">
+
+<div class="card"><img src="https://images.unsplash.com/photo-1565019011521-b0575cbb57c8?w=600&q=80"><div class="card-body"><span class="badge laris">🔥 PALING LARIS</span><h3>Umroh Reguler 9 Hari</h3><p>Hotel bintang 3, 300m ke Masjidil Haram. Pembimbing berpengalaman.</p><p>📅 Berangkat: 15 Januari 2026<br>✈️ Jakarta - Jeddah PP</p><div class="price">Rp 28.500.000 <small>Rp 32.000.000</small></div><span class="badge stok">● Sisa 8 Kursi</span><button class="btnCard" onclick="tambah('Umroh Reguler 9 Hari - 15 Jan 2026',28500000)">➕ DAFTAR DI KASIR</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=600&q=80"><div class="card-body"><span class="badge promoB">⭐ PREMIUM</span><h3>Umroh Plus Turki 12 Hari</h3><p>Umroh 9 hari + wisata Turki 3 hari. Hotel bintang 4, dekat masjid.</p><p>📅 Berangkat: 10 Februari 2026<br>✈️ Jakarta - Jeddah - Istanbul</p><div class="price">Rp 39.500.000</div><span class="badge stok">● Sisa 12 Kursi</span><button class="btnCard" onclick="tambah('Umroh Plus Turki 12 Hari - 10 Feb 2026',39500000)">➕ DAFTAR DI KASIR</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?w=600&q=80"><div class="card-body"><h3>Umroh Hemat 9 Hari</h3><p>Hotel bintang 3, 500m ke masjid. Cocok untuk pertama kali umroh.</p><p>📅 Berangkat: 20 Maret 2026<br>✈️ Jakarta - Jeddah PP</p><div class="price">Rp 24.900.000 <small>Rp 27.500.000</small></div><span class="badge stok">● Sisa 15 Kursi</span><button class="btnCard" onclick="tambah('Umroh Hemat 9 Hari - 20 Mar 2026',24900000)">➕ DAFTAR DI KASIR</button></div></div>
+
+</div>
+
+<div class="jadwal"><h2>📅 Jadwal Keberangkatan Terdekat</h2><div class="jadwalGrid"><div><b>15 Jan 2026</b><p>Reguler 9 Hari<br>Sisa 8 Kursi</p></div><div><b>10 Feb 2026</b><p>Plus Turki 12 Hari<br>Sisa 12 Kursi</p></div><div><b>20 Mar 2026</b><p>Hemat 9 Hari<br>Sisa 15 Kursi</p></div><div><b>05 Apr 2026</b><p>Ramadhan 12 Hari<br>Buka Pendaftaran</p></div></div></div>
+
+<div class="kasir" id="kasir">
+<h2>🧾 Aplikasi Kasir - <span>Travel Umroh Berkah</span></h2>
+<p style="text-align:center;color:#777;margin-top:8px">Coba pilih paket di atas, isi data jamaah, pilih pembayaran, lalu daftar di sini!</p>
+<div id="kasirList"><p style="text-align:center;color:#888;margin:20px 0">Pendaftaran masih kosong. Pilih paket di atas dulu ya!</p></div>
+<div id="kasirForm" style="display:none">
+<input id="namaPembeli" placeholder="Nama Lengkap Jamaah - Contoh: Ahmad Fahmi">
+<input id="nikPembeli" placeholder="NIK KTP - Contoh: 6407xxxxxxxxxxxx">
+<input id="hpPembeli" placeholder="No HP WA - Contoh: 0815xxxxxxxx">
+<select id="jmlJamaah"><option value="1 Jamaah">👤 1 Jamaah</option><option value="2 Jamaah">👥 2 Jamaah (Suami Istri / Keluarga)</option><option value="3 Jamaah">👥 3 Jamaah</option><option value="4 Jamaah">👥 4 Jamaah (Rombongan)</option></select>
+<select id="metodeBayar"><option value="DP Rp 5.000.000">💰 DP Dulu Rp 5.000.000 - Sisa Bisa Dicicil</option><option value="Lunas">✅ Bayar Lunas Sekarang</option><option value="Cicil 3x">📅 Cicil 3x Tanpa Bunga</option></select>
+<div class="totalBox"><span>TOTAL BAYAR:</span><span id="totalBayar">Rp 0</span></div>
+<p style="font-size:12px;color:#888;text-align:center">Dengan klik Daftar, kamu menyetujui syarat & ketentuan travel. Data kamu aman & tidak dibagikan.</p>
+<button class="btn" style="width:100%;background:#0A2A12;color:#fff" onclick="bayar()">✅ DAFTAR DI KASIR SEKARANG</button>
+</div>
+<div id="strukBox" class="struk" style="display:none"><h3>🧾 PENDAFTARAN BERHASIL!</h3><pre id="strukIsi"></pre><p style="font-size:13px;color:#666">Simpan bukti ini. Tim kami akan hubungi kamu untuk proses paspor & manasik.</p><button class="btn" style="background:#0A2A12;color:#fff" onclick="resetKasir()">🕋 DAFTAR LAGI</button></div>
+</div>
+
+<h2 style="margin-top:40px">⭐ Kata Jamaah</h2><div class="testi"><div><b>★★★★★</b><p>"Daftar lewat kasir gampang banget, tidak perlu datang ke kantor. Paspor dibantu, manasik jelas."</p><b>- Ibu Sari, Muaraancalung</b></div><div><b>★★★★★</b><p>"Hotelnya dekat, pembimbingnya sabar banget. Umroh pertama jadi tenang."</p><b>- Pak Budi, Sangatta</b></div><div><b>★★★★★</b><p>"Harga di website sama persis, tidak ada biaya tersembunyi. Amanah."</p><b>- Ibu Dewi, Samarinda</b></div></div>
+
+<div class="dark"><h2>Mau Punya Website Travel + Aplikasi Kasir Seperti Ini?</h2><p style="color:#AAA;margin:10px 0">Jamaah daftar langsung di aplikasi kasir, kamu tidak perlu balas WA satu-satu lagi.</p><a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20dibuatkan%20website%20travel%20+%20aplikasi%20kasir%20seperti%20Travel%20Umroh%20Berkah">💬 MAU DIBUATKAN? CHAT WA →</a></div>
+</div>
+<footer><b>Travel Umroh Berkah - WEBSITE DEMO</b><br>Contoh Website Travel + Aplikasi Kasir by WebSiap.id<br>Jl. Contoh No. 12, Muaraancalung • Buka 08.00 - 17.00 • © 2026</footer>
+<div class="kasirFloat" onclick="document.getElementById('kasir').scrollIntoView({behavior:'smooth'})">🧾 Kasir (<span id="jmlKasir">0</span>) • <span id="totalFloat">Rp 0</span></div>
 <script>
-let data=JSON.parse(localStorage.getItem('umroh_data'))||[{n:'Umroh Reguler 9 Hari',h:28500000,d:'Hotel Bintang 4 • Pesawat Langsung • Visa + Perlengkapan • Manasik'},{n:'Umroh Plus Turki 12 Hari',h:38900000,d:'Hotel Bintang 5 • Umroh + Wisata Turki • Tour Leader Indonesia'},{n:'Umroh VIP 9 Hari',h:35500000,d:'Hotel Bintang 5 Depan Masjid • Business Class • Private Handling'}];
-function render(){document.getElementById('list').innerHTML=data.map(p=>`<div class="card"><h3>${p.n} - <span style="color:#0F2A1D">Rp ${p.h.toLocaleString('id-ID')}</span></h3><p>${p.d}</p><a class="btn" href="https://wa.me/6281523687419?text=Halo,%20saya%20mau%20daftar%20${encodeURIComponent(p.n)}">Daftar Paket Ini</a></div>`).join('');localStorage.setItem('umroh_data',JSON.stringify(data));}
-function updateDaftar(){document.getElementById('daftarBtn').href='https://wa.me/6281523687419?text=Halo,%20saya%20'+encodeURIComponent(document.getElementById('namaJ').value||'Jamaah')+'%20mau%20daftar%20'+encodeURIComponent(document.getElementById('paketJ').value)+'%20bulan%20'+encodeURIComponent(document.getElementById('bulan').value);}
-document.getElementById('namaJ').oninput=updateDaftar;document.getElementById('paketJ').onchange=updateDaftar;document.getElementById('bulan').onchange=updateDaftar;
-function login(){if(document.getElementById('pw').value==='admin123'){document.getElementById('admin').style.display='block';document.getElementById('msg').innerText='Berhasil login!';}else{document.getElementById('msg').innerText='Password salah!';}}
-function tambah(){let n=document.getElementById('nama').value;let h=parseInt(document.getElementById('harga').value);if(!n||!h)return alert('Isi nama & harga!');data.push({n,h,d:'Paket baru - hubungi admin untuk detail'});render();alert('Paket ditambah!');}
-render();updateDaftar();</script></body></html>
+var keranjang=[];
+function rupiah(n){return 'Rp '+n.toLocaleString('id-ID')}
+function tambah(nama,harga){
+var ada=keranjang.find(x=>x.nama==nama);
+if(ada){ada.qty++}else{keranjang.push({nama:nama,harga:harga,qty:1})}
+renderKasir();
+document.getElementById('kasir').scrollIntoView({behavior:'smooth'});
+}
+function ubahQty(i,delta){
+keranjang[i].qty+=delta;
+if(keranjang[i].qty<=0) keranjang.splice(i,1);
+renderKasir();
+}
+function renderKasir(){
+var total=0; var jml=0; var html='';
+keranjang.forEach((item,i)=>{
+var sub=item.harga*item.qty; total+=sub; jml+=item.qty;
+html+='<div class="kasirItem"><div><b>'+item.nama+'</b><br><small>'+rupiah(item.harga)+' x '+item.qty+' = '+rupiah(sub)+'</small></div><div><button onclick="ubahQty('+i+',-1)">-</button> <b>'+item.qty+'</b> <button onclick="ubahQty('+i+',1)">+</button></div></div>';
+});
+if(!keranjang.length) html='<p style="text-align:center;color:#888;margin:20px 0">Pendaftaran masih kosong. Pilih paket di atas dulu ya!</p>';
+document.getElementById('kasirList').innerHTML=html;
+document.getElementById('totalBayar').innerText=rupiah(total);
+document.getElementById('totalFloat').innerText=rupiah(total);
+document.getElementById('jmlKasir').innerText=jml;
+document.getElementById('kasirForm').style.display=keranjang.length?'block':'none';
+}
+function bayar(){
+var nama=document.getElementById('namaPembeli').value||'Jamaah';
+var nik=document.getElementById('nikPembeli').value||'-';
+var hp=document.getElementById('hpPembeli').value||'-';
+var jml=document.getElementById('jmlJamaah').value;
+var metode=document.getElementById('metodeBayar').value;
+var total=0; var isi='TRAVEL UMROH BERKAH\nJl. Contoh No. 12, Muaraancalung\n------------------------------\nJamaah: '+nama+'\nNIK: '+nik+'\nHP: '+hp+'\nJumlah: '+jml+'\nPembayaran: '+metode+'\n------------------------------\n';
+keranjang.forEach(item=>{var sub=item.harga*item.qty; total+=sub; isi+=item.nama+'\n  '+rupiah(item.harga)+' x '+item.qty+' = '+rupiah(sub)+'\n';});
+isi+='------------------------------\nTOTAL: '+rupiah(total)+'\n------------------------------\nPendaftaran berhasil!\nTim kami akan hubungi untuk paspor & manasik.';
+document.getElementById('strukIsi').innerText=isi;
+document.getElementById('strukBox').style.display='block';
+document.getElementById('kasirForm').style.display='none';
+window.scrollTo(0,document.getElementById('kasir').offsetTop);
+}
+function resetKasir(){keranjang=[];renderKasir();document.getElementById('strukBox').style.display='none';}
+</script>
+</body></html>
