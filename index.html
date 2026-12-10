@@ -1,132 +1,173 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WebSiap.id - Website Keren 1-2 Hari Jadi</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,800;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOS HIDAYAH Bandung - Kos Nyaman, Aman & Berkah | Contoh Website Kos</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
-body{background:#FAF7F1;color:#141414}
-h1,h2{font-family:'Fraunces',serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#FFFBF0;color:#222;line-height:1.6}
 a{text-decoration:none}
-/* 1 SLIDE UTAMA */
-.hero{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:#111;padding:40px 20px}
-.hero:before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80') center/cover;opacity:.35}
-.hero>*{position:relative;z-index:2}
-.badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);padding:9px 20px;border-radius:30px;font-size:12px;letter-spacing:3px;color:#FFE9A8;font-weight:700}
-.hero h1{font-size:52px;line-height:1.02;margin:20px 0 12px}
-.hero h1 i{color:#D6FF3F}.hero h1 span{color:#C9A86A}
-.hero p{max-width:600px;margin:auto;color:#E5E5E5}
-.btn{display:inline-block;background:#D6FF3F;color:#111;padding:16px 30px;border-radius:30px;font-weight:800;margin-top:20px}
-.btn2{display:inline-block;background:rgba(255,255,255,.15);border:1px solid #fff;color:#fff;padding:16px 30px;border-radius:30px;font-weight:800;margin:20px 0 0 10px}
-.stats{display:flex;justify-content:center;gap:10px;margin-top:26px;flex-wrap:wrap}
-.stats div{background:#fff;color:#111;padding:12px 18px;border-radius:18px;min-width:130px}.stats b{font-size:20px;display:block}.stats span{font-size:12px;color:#666}
-/* MENU - INI KUNCINYA */
-.menu{position:sticky;top:0;z-index:99;background:#141414;padding:12px 10px;display:flex;gap:8px;overflow-x:auto;justify-content:center;box-shadow:0 10px 25px rgba(0,0,0,.2)}
-.menu button{white-space:nowrap;border:0;background:#232323;color:#fff;padding:12px 20px;border-radius:30px;font-weight:700;cursor:pointer;font-size:14px}
-.menu button.active{background:#D6FF3F;color:#111}
-.menu button span{margin-right:4px}
-/* ISI */
-.wrap{max-width:1050px;margin:auto;padding:30px 20px 60px;min-height:420px}
-.page{display:none;animation:fade .4s ease}
-.page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-h2{font-size:36px;text-align:center;line-height:1.1}h2 i{color:#C9A86A}.sub{text-align:center;color:#888;margin:10px 0 24px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
-.card{background:#fff;padding:26px 18px;border-radius:24px;text-align:center;border:1px solid #EDE8DD}.card .icon{font-size:44px}.card p{font-size:14px;color:#777;margin-top:8px}
-.porto{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
-.porto a{background:#fff;border-radius:24px;overflow:hidden;display:block;color:#111;border:1px solid #EDE8DD}
-.porto img{width:100%;height:160px;object-fit:cover;display:block}
-.porto-body{padding:16px;text-align:center}.porto-body p{font-size:13px;color:#777;margin:6px 0 10px}.porto-body span{display:inline-block;background:#111;color:#fff;padding:10px 20px;border-radius:30px;font-weight:700;font-size:14px}
-.harga{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
-.harga-card{background:#fff;border-radius:24px;padding:28px 20px;text-align:center;border:1px solid #EDE8DD}
-.harga-card.pop{background:#141414;color:#FAF7F1;transform:scale(1.03);border:2px solid #C9A86A}
-.harga-card h3{font-size:32px;margin:8px 0;font-family:'Fraunces',serif}.harga-card.pop h3{color:#D6FF3F}
-.harga-card ul{list-style:none;text-align:left;margin:16px 0;line-height:2.1;font-size:14px}.harga-card .btn{width:100%;text-align:center}
-.testi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}.testi div{background:#fff;padding:22px;border-radius:22px;border:1px solid #EDE8DD}.testi b{color:#C9A86A}
-.dark{background:#141414;color:#FAF7F1;border-radius:28px;padding:35px 20px;text-align:center}
-.dark h2{color:#fff}
-footer{background:#141414;color:#888;text-align:center;padding:28px 20px;font-size:13px;line-height:1.9}footer b{color:#fff}
-.wa-float{position:fixed;bottom:20px;right:20px;z-index:999;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 10px 25px rgba(0,0,0,.3)}
-@media(max-width:700px){.hero h1{font-size:34px}.menu{justify-content:flex-start}.grid,.porto,.harga,.testi{grid-template-columns:1fr}.harga-card.pop{transform:none}}
-</style></head><body>
-<!-- SLIDE 1 - HANYA 1 SLIDE -->
+.demoBar{background:#0A2A12;color:#FFD700;text-align:center;padding:10px 14px;font-size:12.5px;font-weight:800;position:sticky;top:0;z-index:300}
+.demoBar b{color:#fff}
+.demoBar a{background:#FFD700;color:#0A2A12;padding:5px 12px;border-radius:20px;margin-left:6px}
+header{background:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,.07);position:sticky;top:33px;z-index:200}
+.logo{font-weight:900;font-size:24px;color:#0A2A12;line-height:1}.logo span{color:#E6B800}.logo small{display:block;font-size:10px;letter-spacing:2px;color:#888}
+nav a{margin:0 10px;color:#0A2A12;font-weight:700;font-size:14px}
+.btn{background:linear-gradient(135deg,#FFD700,#FFB800);color:#0A2A12;padding:13px 24px;border-radius:30px;font-weight:900;border:none;cursor:pointer;display:inline-block;box-shadow:0 8px 20px rgba(255,184,0,.35)}
+.btnDark{background:#0A2A12;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.btnWA{background:#25D366;color:#fff;box-shadow:0 8px 20px rgba(37,211,102,.4)}
+.hero{background:linear-gradient(135deg,rgba(10,42,18,.95),rgba(10,42,18,.7)),url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=1400');background-size:cover;background-position:center;color:#fff;text-align:center;padding:75px 20px 60px}
+.hero .pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:8px 18px;border-radius:30px;font-size:13px;font-weight:700}
+.hero h1{font-size:48px;line-height:1.05;margin:16px 0}.hero h1 span{color:#FFD700}
+.hero p{font-size:18px;opacity:.95;max-width:650px;margin:0 auto 26px}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stats div{background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);padding:14px 22px;border-radius:16px;min-width:120px}.stats b{font-size:24px;color:#FFD700;display:block}.stats span{font-size:11px;letter-spacing:1px}
+.promo{background:linear-gradient(90deg,#FFD700,#FFB800);text-align:center;padding:16px 20px;font-weight:900;color:#0A2A12}
+.section{padding:52px 20px;max-width:1150px;margin:auto}
+.section h2{text-align:center;color:#0A2A12;font-size:32px}.sub{text-align:center;color:#888;margin:8px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 10px 25px rgba(0,0,0,.06);border:1px solid #FFF2B0;transition:.3s}.card:hover{transform:translateY(-6px)}
+.card img{width:100%;height:190px;object-fit:cover;border-radius:16px;margin-bottom:12px}
+.card h3{color:#0A2A12}.card p{font-size:14px;color:#666;margin:6px 0}
+.price{font-size:26px;font-weight:900;color:#0A2A12}.price small{font-size:13px;color:#888;font-weight:400}
+.badge{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;display:inline-block}.kosong{background:#D4EDDA;color:#0A5A1A}.terisi{background:#F8D7DA;color:#8B0000}.promoB{background:#FFF3CD;color:#7A5A00}
+.alur{background:#0A2A12;color:#fff;border-radius:24px;padding:32px 22px;text-align:center}
+.alur h2{color:#FFD700}.alurSteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:22px;text-align:left}
+.alurSteps div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:18px;border-radius:16px}.alurSteps b{color:#FFD700;font-size:22px}
+.kasirBox{background:#E8F5E9;border:2px solid #25D366;border-radius:22px;padding:26px;text-align:center}
+.kasirBox h2{color:#0A2A12}
+.testiBox{background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 25px rgba(0,0,0,.06)}
+.testiBox .stars{color:#FFB800;font-size:20px}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:12px}
+.waFloat{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 10px 25px rgba(0,0,0,.3);z-index:500}
+footer{background:#0A2A12;color:#fff;text-align:center;padding:35px 20px}
+@media(max-width:700px){nav{display:none}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+
+<div class="demoBar">👀 <b>WEBSITE DEMO</b> - Contoh Nyata Untuk Pemilik Kos <a href="#" onclick="waJasa()">MAU DIBUATKAN? CHAT WA →</a></div>
+
+<header>
+<div class="logo">KOS <span>HIDAYAH</span><small>BANDUNG • SEJAK 2021</small></div>
+<nav><a href="#kamar">Kamar</a><a href="#cara">Cara Pesan</a><a href="#kasir">Sistem Kasir</a><a href="#testi">Testimoni</a><a href="#kontak">Kontak</a></nav>
+<button class="btn btnWA" onclick="waTanya()">💬 TANYA KAMAR</button>
+</header>
+
 <div class="hero">
-<div>
-<span class="badge">WEBSIAP.ID — WEBSITE SIAP PAKAI</span>
-<h1>Website Keren Untuk<br>Usaha Kamu, <i>Siap</i> <span>1-2 Hari.</span></h1>
-<p>Tidak perlu ribet. Ceritakan usaha kamu, kami yang buatkan. Toko, Cafe, Salon, Travel Umroh, Laundry, semua bisa.</p>
-<a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20bikin%20website">💬 KONSULTASI GRATIS</a>
-<a class="btn2" href="#" onclick="show('harga');return false">Lihat Harga ↓</a>
-<div class="stats"><div><b>50+</b><span>Website Dibuat</span></div><div><b>1-2 Hari</b><span>Proses Cepat</span></div><div><b>⭐ 4.9/5</b><span>Rating</span></div><div><b>100%</b><span>Garansi Revisi</span></div></div>
+<span class="pill">✨ KOS RASA RUMAH • 5 MENIT KE KAMPUS & STASIUN</span>
+<h1>KOS <span>HIDAYAH</span><br>Nyaman, Aman, & Berkah</h1>
+<p>Kos harian & bulanan di Bandung. Kamar bersih, WiFi kencang, penjaga 24 jam. Lihat kamar di website, pesan langsung via WhatsApp - tanpa ribet.</p>
+<a href="#kamar" class="btn">LIHAT KAMAR →</a> <button class="btn btnWA" onclick="waTanya()">💬 PESAN VIA WA</button>
+<div class="stats"><div><b>20</b><span>KAMAR</span></div><div><b>4.9 / 5</b><span>120+ ULASAN</span></div><div><b>98%</b><span>PENGHUNI PUAS</span></div><div><b>24 Jam</b><span>PENJAGA & CCTV</span></div></div>
+</div>
+
+<div class="promo">🎉 PROMO BULAN INI: Bayar 3 Bulan, GRATIS 1 Minggu! + GRATIS Laundry 1x • Kuota Terbatas!</div>
+
+<div id="kamar" class="section">
+<h2>🏠 Pilih Kamar Kamu</h2><p class="sub">Harga jujur, tanpa biaya tersembunyi. Klik pesan, langsung masuk WA admin.</p>
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=800">
+<h3>🛏️ Tipe Standar - Kamar A</h3>
+<p>Kasur + Bantal, Lemari, Meja Belajar, Kipas Angin, Kamar Mandi Dalam, Jendela Besar.</p>
+<div class="price">Rp 500.000 <small>/ Bulan</small></div>
+<p><span class="badge kosong">● 4 Kamar Kosong - A2, A4, A7, A9</span></p>
+<button class="btn btnWA" style="width:100%" onclick="waPesan('Tipe Standar - Kamar A','Rp 500.000 / Bulan')">💬 PESAN KAMAR INI VIA WA</button>
+</div>
+
+<div class="card" style="border:2px solid #FFD700">
+<img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800">
+<h3>❄️ Tipe AC - Kamar B • PALING LARIS!</h3>
+<p>Semua fasilitas Standar + AC Dingin, Kamar Lebih Luas, Gorden Blackout, Cermin Besar.</p>
+<div class="price">Rp 1.000.000 <small>/ Bulan</small></div>
+<p><span class="badge promoB">● Sisa 2 Kamar - B2, B8 • Cepat Habis!</span></p>
+<button class="btn btnWA" style="width:100%" onclick="waPesan('Tipe AC - Kamar B','Rp 1.000.000 / Bulan')">💬 PESAN KAMAR INI VIA WA</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800">
+<h3>👨‍👩‍👧 Tipe Pasangan - Kamar C</h3>
+<p>Untuk pasutri / sudah menikah. Kasur Queen, Dapur Mini, Kulkas Bersama, Parkir Luas.</p>
+<div class="price">Rp 1.350.000 <small>/ Bulan</small></div>
+<p><span class="badge kosong">● 1 Kamar Kosong - C1</span></p>
+<button class="btn btnWA" style="width:100%" onclick="waPesan('Tipe Pasangan - Kamar C','Rp 1.350.000 / Bulan')">💬 PESAN KAMAR INI VIA WA</button>
+</div>
+
 </div>
 </div>
 
-<!-- MENU - PENGGANTI SLIDE LAINNYA -->
-<div class="menu">
-<button id="btn-home" class="active" onclick="show('home')"><span>🏠</span> Home</button>
-<button id="btn-layanan" onclick="show('layanan')"><span>🛍️</span> Layanan</button>
-<button id="btn-contoh" onclick="show('contoh')"><span>💼</span> Contoh Kerja</button>
-<button id="btn-harga" onclick="show('harga')"><span>💰</span> Harga</button>
-<button id="btn-testi" onclick="show('testi')"><span>⭐</span> Testimoni</button>
-<button id="btn-kontak" onclick="show('kontak')"><span>💬</span> Kontak</button>
+<div id="cara" class="section" style="padding-top:0">
+<div class="alur">
+<h2>📲 Cara Pesan - Gampang Banget, 1 Menit Jadi!</h2>
+<p style="opacity:.85">Tidak ada keranjang, tidak ada checkout ribet. Semua lewat WA seperti chat biasa.</p>
+<div class="alurSteps">
+<div><b>1.</b><h3>Pilih Kamar</h3><p>Lihat foto & harga di atas, pilih yang kamu suka.</p></div>
+<div><b>2.</b><h3>Klik Pesan Via WA</h3><p>WhatsApp langsung kebuka, pesan sudah otomatis terisi.</p></div>
+<div><b>3.</b><h3>Admin Balas & Cek</h3><p>Admin cek kamar masih kosong atau tidak, langsung di HP.</p></div>
+<div><b>4.</b><h3>Bayar & Masuk</h3><p>Transfer / QRIS / Tunai. Dapat kunci, langsung pindah!</p></div>
 </div>
-
-<div class="wrap">
-<!-- HOME -->
-<div id="home" class="page active">
-<h2>Kenapa Harus <i>WebSiap?</i></h2><p class="sub">Klik menu di atas untuk jelajahi website ini, tanpa scroll panjang!</p>
-<div class="grid"><div class="card"><div class="icon">⚡</div><b>Super Cepat</b><p>Jadi 1-2 hari, bukan 2 minggu. Langsung bisa jualan.</p></div><div class="card"><div class="icon">💬</div><b>Order Ke WA</b><p>Pembeli klik tombol, langsung chat ke WA kamu.</p></div><div class="card"><div class="icon">📱</div><b>Sempurna di HP</b><p>90% pembeli buka dari HP. Dijamin enak dibuka.</p></div></div>
-<br><div class="dark"><h2 style="color:#fff">Mau Lihat Contohnya?</h2><p style="color:#AAA;margin:10px 0">Klik menu <b style="color:#D6FF3F">💼 Contoh Kerja</b> di atas, ada 5 website utuh yang bisa kamu buka!</p><button class="btn" onclick="show('contoh')">Lihat 5 Contoh →</button></div>
-</div>
-
-<!-- LAYANAN -->
-<div id="layanan" class="page">
-<h2>Website Untuk <i>Semua Usaha</i></h2><p class="sub">Pilih sesuai usaha kamu</p>
-<div class="grid"><div class="card"><div class="icon">🛍️</div><b>Toko / Warung</b><p>Katalog produk, harga jelas, pesan via WA</p></div><div class="card"><div class="icon">☕</div><b>Cafe / Resto</b><p>Menu foto, booking meja, Google Maps</p></div><div class="card"><div class="icon">✂️</div><b>Salon / Barbershop</b><p>Layanan, harga transparan, booking anti antri</p></div><div class="card"><div class="icon">🕋</div><b>Travel Umroh</b><p>Paket umroh, jadwal, testimoni jamaah</p></div><div class="card"><div class="icon">👕</div><b>Laundry</b><p>Harga kiloan, antar-jemput, order 1 klik</p></div><div class="card"><div class="icon">🏢</div><b>Usaha Lainnya</b><p>Bengkel, sekolah, klinik, dll. Semua bisa!</p></div></div>
-</div>
-
-<!-- CONTOH -->
-<div id="contoh" class="page">
-<h2>Contoh Hasil <i>Kerja Kami</i></h2><p class="sub">Klik untuk buka website utuhnya + bisa login admin!</p>
-<div class="porto">
-<a href="contoh-toko.html"><img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=600&q=80"><div class="porto-body"><b>🛍️ Toko Berkah Jaya</b><p>Toko Sembako • Katalog + WA</p><span>Lihat Contoh →</span></div></a>
-<a href="contoh-cafe.html"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80"><div class="porto-body"><b>☕ Cafe Senja</b><p>Cafe • Menu + Booking</p><span>Lihat Contoh →</span></div></a>
-<a href="contoh-salon.html"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80"><div class="porto-body"><b>✂️ Barbershop Fahmi</b><p>Salon • Layanan + Harga</p><span>Lihat Contoh →</span></div></a>
-<a href="contoh-umroh.html"><img src="https://images.unsplash.com/photo-1565019011521-b0575cbb57c8?w=600&q=80"><div class="porto-body"><b>🕋 Travel Umroh Berkah</b><p>Umroh • Paket + Jadwal</p><span>Lihat Contoh →</span></div></a>
-<a href="contoh-laundry.html"><img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=600&q=80"><div class="porto-body"><b>👕 Laundry Bersih</b><p>Laundry • Harga + Antar</p><span>Lihat Contoh →</span></div></a>
-<a href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20bikin%20website%20custom"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80"><div class="porto-body"><b>✨ Usaha Kamu Disini</b><p>Jadi Berikutnya?</p><span>Buat Punya Kamu →</span></div></a>
+<br><button class="btn" onclick="waTanya()">COBA PESAN SEKARANG →</button>
 </div>
 </div>
 
-<!-- HARGA -->
-<div id="harga" class="page">
-<h2>Harga Jujur, <i>Kualitas Premium</i></h2><p class="sub">Sekali bayar, milik kamu selamanya. Tanpa biaya bulanan.</p>
-<div class="harga">
-<div class="harga-card"><p>BASIC</p><h3>Rp 299.000</h3><p style="color:#777;font-size:13px">Untuk usaha baru mulai online</p><ul><li>✅ 1 Halaman Website Premium</li><li>✅ Tombol WhatsApp Otomatis</li><li>✅ Katalog / Menu / Layanan</li><li>✅ Desain HP + Laptop</li><li>✅ Jadi 1-2 Hari</li><li>✅ Revisi 1x</li></ul><a class="btn" style="background:#111;color:#fff" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20Paket%20Basic%20Rp%20299.000">Pilih Basic</a></div>
-<div class="harga-card pop"><p>BISNIS • PALING LARIS</p><h3>Rp 749.000</h3><p style="opacity:.8;font-size:13px">Untuk usaha serius jualan</p><ul><li>✅ Hingga 3 Halaman</li><li>✅ Galeri & Testimoni</li><li>✅ Google Maps & Form Order</li><li>✅ Desain Custom Brand</li><li>✅ Jadi 1-2 Hari</li><li>✅ Revisi 2x + Bonus Promosi</li></ul><a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20Paket%20Bisnis%20Rp%20749.000">Pilih Bisnis</a></div>
-<div class="harga-card"><p>PREMIUM</p><h3>Rp 1.499.000</h3><p style="color:#777;font-size:13px">Untuk brand yang mau terlihat besar</p><ul><li>✅ Hingga 5 Halaman</li><li>✅ Semua Fitur Bisnis</li><li>✅ Logo & Warna Custom</li><li>✅ SEO Dasar Google</li><li>✅ Prioritas Pengerjaan</li><li>✅ Revisi 3x + Support 30 Hari</li></ul><a class="btn" style="background:#111;color:#fff" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20Paket%20Premium%20Rp%201.499.000">Pilih Premium</a></div>
+<div id="kasir" class="section" style="padding-top:0">
+<div class="kasirBox">
+<h2>🧾 Untuk Pemilik Kos: Order Masuk WA, Dicatat di Aplikasi Kasir</h2>
+<p style="max-width:700px;margin:10px auto">Website ini <b>BUKAN toko online</b>. Website ini etalase. Orderan masuk ke <b>WhatsApp</b>, pemilik catat di aplikasi kasir di HP, kirim struk via WA. Gampang, tidak perlu buka laptop terus.</p>
+<div class="grid" style="text-align:left;margin-top:16px">
+<div class="card"><h3>📱 1. Terima di WA</h3><p>Pelanggan chat WA. Semua orderan numpuk rapi di WA Business, bukan di website.</p></div>
+<div class="card"><h3>🧾 2. Catat di Aplikasi Kasir</h3><p>Pakai <b>Qasir / Kasir Pintar (Gratis)</b> di HP. Input nama, kamar, jumlah - jadi struk otomatis.</p></div>
+<div class="card"><h3>💬 3. Kirim Struk & Reminder</h3><p>Struk kirim via WA. Tagihan bulan depan, tinggal klik kirim reminder WA. Beres!</p></div>
+</div>
+<p style="font-size:13px;color:#666;margin-top:14px">Ini yang bikin pemilik kos betah: tidak perlu belajar sistem rumit, semua tetap di aplikasi yang sudah biasa dipakai sehari-hari.</p>
 </div>
 </div>
 
-<!-- TESTIMONI -->
-<div id="testi" class="page">
-<h2>Kata Mereka Yang <i>Sudah Pakai</i></h2><p class="sub">Bukan kami yang bilang, tapi pelanggan kami</p>
-<div class="testi"><div><b>★★★★★</b><p>"Baru 2 hari website jadi, langsung ada yang chat mau pesan!"</p><p style="margin-top:10px"><b>- Ibu Sari, Toko Sembako</b></p></div><div><b>★★★★★</b><p>"Cafe saya jadi kelihatan mahal. Pelanggan baru datang dari Google."</p><p style="margin-top:10px"><b>- Mas Andi, Cafe Senja</b></p></div><div><b>★★★★★</b><p>"Pelayanan cepat, ramah, revisi langsung dibetulin. Recommended!"</p><p style="margin-top:10px"><b>- Pak Budi, Laundry Bersih</b></p></div></div>
-</div>
-
-<!-- KONTAK -->
-<div id="kontak" class="page">
-<div class="dark"><h2>Siap Bawa Usaha Kamu <i>Naik Kelas?</i></h2><p style="color:#AAA;margin:12px 0">Chat sekarang, besok website kamu sudah bisa dibuka pembeli!</p><a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20bikin%20website%20untuk%20usaha%20saya">💬 CHAT SEKARANG - GRATIS KONSULTASI</a><p style="font-size:13px;margin-top:14px;color:#777">Tanya-tanya dulu juga boleh, tanpa komitmen<br>Muaraancalung, Kalimantan Timur • WA 0815-2368-7419</p></div>
+<div id="testi" class="section" style="padding-top:0">
+<h2>⭐ Kata Mereka Yang Sudah Tinggal Di Sini</h2><p class="sub">Ulasan asli dari penghuni Kos Hidayah</p>
+<div class="grid">
+<div class="testiBox"><div class="stars">★★★★★</div><p>"Sudah 1 tahun tinggal di sini. Adminnya fast respon banget di WA, kamar bersih, WiFi kencang buat kuliah online."</p><b>- Rizky, Mahasiswa - Kamar B2</b></div>
+<div class="testiBox"><div class="stars">★★★★★</div><p>"Pesan lewat WA langsung dibalas, sorenya sudah bisa survei. Bayarnya bisa QRIS, gampang banget."</p><b>- Sari, Karyawan - Kamar A7</b></div>
+<div class="testiBox"><div class="stars">★★★★★</div><p>"Cari kos buat anak kuliah di Bandung, lihat website ini langsung percaya. Lokasinya dekat kampus, aman ada CCTV."</p><b>- Ibu Ratna, Orang Tua Penghuni</b></div>
 </div>
 </div>
 
-<footer><b>WebSiap.id - Website Siap Pakai Untuk UMKM Indonesia</b><br>Muaraancalung, Kalimantan Timur • WA 0815-2368-7419<br>© 2026 WebSiap.id</footer>
-<a class="wa-float" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20bikin%20website">💬</a>
+<div id="kontak" class="section" style="padding-top:0">
+<h2>📍 Lokasi & Kontak</h2><p class="sub">Mau survei? Chat WA dulu, biar kita siapkan kamarnya</p>
+<div class="grid">
+<div class="card"><h3>📍 Alamat</h3><p>Jl. Contoh No. 12, Dekat Kampus<br>Bandung, Jawa Barat<br><br>5 menit ke Kampus, 10 menit ke Stasiun, dekat minimarket & laundry.</p></div>
+<div class="card"><h3>💬 WhatsApp Admin</h3><p>Balas cepat 07.00 - 21.00 WIB<br><br><button class="btn btnWA" style="width:100%" onclick="waTanya()">CHAT WA ADMIN →</button></p></div>
+<div class="card"><h3>💳 Pembayaran</h3><p>✅ Transfer Bank<br>✅ QRIS<br>✅ Tunai di Tempat<br><br><small>Nomor rekening & QRIS dikirim via WA setelah kamar dikonfirmasi, biar aman.</small></p></div>
+</div>
+<br>
+<div style="background:#0A2A12;color:#fff;border-radius:22px;padding:28px;text-align:center">
+<h2 style="color:#FFD700">Mau Punya Website Kos Seperti Ini?</h2>
+<p style="margin:10px 0 18px;opacity:.9">Buat pemilik kos, kontrakan, homestay, atau usaha lainnya. Website etalase + order via WA, jadi pelanggan gampang pesan, kamu gampang kelola.</p>
+<button class="btn" onclick="waJasa()">💬 MAU DIBUATKAN? CHAT WA PEMBUAT WEBSITE →</button>
+</div>
+</div>
+
+<footer><b>KOS HIDAYAH - WEBSITE DEMO</b><br>Contoh Website Untuk Pemilik Kos | Order via WA + Aplikasi Kasir<br>© 2026 Kos Hidayah - Demo by WebSiap.ID</footer>
+
+<a class="waFloat" href="#" onclick="waTanya();return false;">💬</a>
+
 <script>
-function show(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
-document.getElementById('btn-'+id).classList.add('active');
-window.scrollTo({top:520,behavior:'smooth'});
+var WA_ADMIN = "6281200000000"; // GANTI NOMOR WA ADMIN DISINI
+function waTanya(){
+  var pesan = "Halo Admin Kos Hidayah, saya mau tanya kamar yang masih kosong. Boleh info harga & jadwal survei?";
+  window.open("https://wa.me/"+WA_ADMIN+"?text="+encodeURIComponent(pesan));
+}
+function waPesan(kamar,harga){
+  var pesan = "Halo Admin Kos Hidayah, saya mau PESAN:\n\n🏠 "+kamar+"\n💰 Harga: "+harga+"\n\nApakah kamarnya masih kosong? Boleh info cara bayar & jadwal survei?";
+  window.open("https://wa.me/"+WA_ADMIN+"?text="+encodeURIComponent(pesan));
+}
+function waJasa(){
+  var pesan = "Halo WebSiap.ID, saya tertarik dibuatkan website seperti Kos Hidayah. Website etalase + order via WA + aplikasi kasir. Boleh info harga & cara pesan?";
+  window.open("https://wa.me/6281200000000?text="+encodeURIComponent(pesan));
 }
 </script>
-</body></html>
+</body>
+</html>
