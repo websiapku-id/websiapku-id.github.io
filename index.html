@@ -1,52 +1,57 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WebSiap.id - Website Keren 1-2 Hari Jadi | Foto Usaha Asli</title>
+<title>WebSiap.id - Website Keren 1-2 Hari Jadi</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,800;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
-body{background:#FAF7F1;color:#141414}
+/* === PERBAIKAN 1: BACKGROUND KIRI-KANAN JADI GRADIENT, TIDAK POLOS LAGI === */
+body{
+background:
+radial-gradient(circle at 0% 0%, rgba(214,255,63,.35) 0%, transparent 40%),
+radial-gradient(circle at 100% 20%, rgba(125,211,252,.35) 0%, transparent 40%),
+radial-gradient(circle at 0% 80%, rgba(255,215,0,.25) 0%, transparent 40%),
+linear-gradient(180deg,#FFFBEA 0%,#FAF7F1 30%,#EFFAF0 70%,#FFF8E1 100%);
+color:#141414;
+min-height:100vh;
+}
 h1,h2{font-family:'Fraunces',serif}a{text-decoration:none}
-/* HERO - FOTO ASLI USAHA */
 .hero{position:relative;min-height:600px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:#111;padding:50px 20px}
 .hero:before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=80') center/cover;opacity:.45}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.25) 50%,rgba(0,0,0,.75))}
 .hero>*{position:relative;z-index:2}
-.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);padding:9px 20px;border-radius:30px;font-size:12px;letter-spacing:3px;color:#FFE9A8;font-weight:700;backdrop-filter:blur(6px)}
-.hero h1{font-size:58px;line-height:1.02;margin:20px 0 12px;text-shadow:0 4px 20px rgba(0,0,0,.5)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);padding:9px 20px;border-radius:30px;font-size:12px;letter-spacing:3px;color:#FFE9A8;font-weight:700}
+.hero h1{font-size:58px;line-height:1.02;margin:20px 0 12px}
 .hero h1 i{color:#D6FF3F}.hero h1 span{color:#FFD700}
 .hero p{max-width:640px;margin:auto;color:#F0F0F0;font-size:18px}
-.btn{display:inline-block;background:#D6FF3F;color:#111;padding:16px 30px;border-radius:30px;font-weight:800;margin-top:20px;box-shadow:0 10px 25px rgba(214,255,63,.3)}
-.btn2{display:inline-block;background:rgba(255,255,255,.18);border:1px solid #fff;color:#fff;padding:16px 30px;border-radius:30px;font-weight:800;margin:20px 0 0 10px;backdrop-filter:blur(6px)}
+.btn{display:inline-block;background:#D6FF3F;color:#111;padding:16px 30px;border-radius:30px;font-weight:800;margin-top:20px}
+.btn2{display:inline-block;background:rgba(255,255,255,.18);border:1px solid #fff;color:#fff;padding:16px 30px;border-radius:30px;font-weight:800;margin:20px 0 0 10px}
 .stats{display:flex;justify-content:center;gap:10px;margin-top:26px;flex-wrap:wrap}
 .stats div{background:rgba(255,255,255,.95);color:#111;padding:12px 18px;border-radius:18px;min-width:130px}.stats b{font-size:20px;display:block}.stats span{font-size:12px;color:#666}
-.trustbar{background:#D6FF3F;text-align:center;padding:12px 16px;font-weight:800;font-size:13px;color:#111}
-.menu{position:sticky;top:0;z-index:99;background:rgba(20,20,20,.95);backdrop-filter:blur(10px);padding:12px 10px;display:flex;gap:8px;overflow-x:auto;justify-content:center;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+.trustbar{background:linear-gradient(90deg,#D6FF3F,#FFD700,#7DD3FC);text-align:center;padding:12px 16px;font-weight:800;font-size:13px;color:#111}
+.menu{position:sticky;top:0;z-index:99;background:rgba(20,20,20,.95);padding:12px 10px;display:flex;gap:8px;overflow-x:auto;justify-content:center;box-shadow:0 10px 25px rgba(0,0,0,.2)}
 .menu button{white-space:nowrap;border:0;background:#2A2A2A;color:#fff;padding:12px 20px;border-radius:30px;font-weight:700;cursor:pointer;font-size:14px}
 .menu button.active{background:#D6FF3F;color:#111}
 .menu button span{margin-right:4px}
-.wrap{max-width:1100px;margin:auto;padding:40px 20px 60px;min-height:420px}
+/* WRAP JUGA PAKAI GRADIENT BIAR NYAMBUNG */
+.wrap{max-width:1100px;margin:auto;padding:40px 20px 60px;min-height:420px;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.15) 30%,rgba(255,255,255,.65));border-radius:28px;margin-top:20px;box-shadow:0 10px 40px rgba(0,0,0,.06)}
 .page{display:none;animation:fade .4s ease}.page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 h2{font-size:38px;text-align:center;line-height:1.1}h2 i{color:#C9A86A}.sub{text-align:center;color:#777;margin:10px 0 24px}
-/* HOME - FOTO BACKGROUND PER CARD */
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 .cardImg{position:relative;border-radius:24px;overflow:hidden;min-height:260px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 10px 25px rgba(0,0,0,.15)}
 .cardImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cardImg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.85))}
 .cardImg>div{position:relative;z-index:2;padding:20px;text-align:left}
 .cardImg h3{font-size:20px}.cardImg p{font-size:13px;color:#DDD;margin-top:6px}
-/* LAYANAN - FOTO ASLI */
 .layananGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 .layananCard{position:relative;border-radius:24px;overflow:hidden;min-height:220px;display:flex;align-items:flex-end;color:#fff}
 .layananCard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .layananCard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.88))}
 .layananCard>div{position:relative;z-index:2;padding:18px;text-align:left}
-/* PORTO - FOTO ASLI BESAR */
 .porto{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 .porto a{position:relative;border-radius:24px;overflow:hidden;display:block;color:#fff;min-height:280px}
 .porto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .porto a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.9))}
 .porto-body{position:relative;z-index:2;padding:18px;text-align:center;margin-top:140px}.porto-body p{font-size:13px;color:#DDD;margin:6px 0 10px}.porto-body span{display:inline-block;background:#D6FF3F;color:#111;padding:10px 20px;border-radius:30px;font-weight:700;font-size:14px}
-/* HARGA - FOTO BACKGROUND */
 .harga{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 .harga-card{position:relative;border-radius:24px;padding:28px 20px;text-align:center;overflow:hidden;background:#fff;border:1px solid #EDE8DD}
 .harga-card.pop{background:#141414;color:#FAF7F1;transform:scale(1.03);border:2px solid #C9A86A}
@@ -54,24 +59,28 @@ h2{font-size:38px;text-align:center;line-height:1.1}h2 i{color:#C9A86A}.sub{text
 .harga-card>*{position:relative;z-index:2}
 .harga-card h3{font-size:32px;margin:8px 0;font-family:'Fraunces',serif}.harga-card.pop h3{color:#D6FF3F}
 .harga-card ul{list-style:none;text-align:left;margin:16px 0;line-height:2.1;font-size:14px}.harga-card .btn{width:100%;text-align:center}
-/* TESTI - FOTO ASLI ORANG */
 .testi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.testi div{background:#fff;padding:22px;border-radius:22px;border:1px solid #EDE8DD}.testi img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:3px solid #D6FF3F;margin-bottom:10px}.testi b{color:#C9A86A}
-/* DARK SECTION - FOTO BACKGROUND */
 .dark{position:relative;border-radius:28px;padding:45px 20px;text-align:center;overflow:hidden;color:#fff}
 .dark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dark:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.75)}
+.dark:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.72)}
 .dark>*{position:relative;z-index:2}.dark h2{color:#fff}
-.kasirBox{position:relative;border-radius:24px;padding:28px 20px;text-align:center;overflow:hidden;color:#fff;margin-top:20px}
-.kasirBox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.kasirBox:after{content:"";position:absolute;inset:0;background:rgba(10,42,18,.85)}
-.kasirBox>*{position:relative;z-index:2}
+/* === PERBAIKAN 2: BACKGROUND SISTEMNYA DIGANTI GAMBAR BARU, TIDAK TERPOTONG === */
+.kasirBox{
+position:relative;border-radius:24px;padding:0;overflow:hidden;color:#fff;margin-top:20px;
+background:linear-gradient(135deg,#0A2A12,#14532D);
+display:flex;align-items:center;min-height:220px;
+}
+.kasirBox .kasirImg{flex:1;min-height:220px;background:url('https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=1000&q=80') center/cover no-repeat;}
+.kasirBox .kasirText{flex:1.2;padding:28px 24px;text-align:left}
+.kasirBox .kasirText h2{font-size:26px;text-align:left;color:#fff;line-height:1.2}
+.kasirBox .kasirText p{color:#DDD;margin-top:10px;font-size:14px;line-height:1.6}
 .alurSteps{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-top:20px;text-align:left}
 .alurSteps div{background:#fff;padding:18px;border-radius:18px;border:1px solid #EDE8DD}.alurSteps b{color:#C9A86A;font-size:22px}
 footer{position:relative;text-align:center;padding:35px 20px;font-size:13px;line-height:1.9;color:#DDD;overflow:hidden;background:#111}
 footer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.15}
 footer>*{position:relative;z-index:2}footer b{color:#fff}
 .wa-float{position:fixed;bottom:20px;right:20px;z-index:999;background:#25D366;color:#fff;padding:12px 18px;border-radius:50px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;box-shadow:0 10px 25px rgba(0,0,0,.3)}
-@media(max-width:700px){.hero h1{font-size:34px}.menu{justify-content:flex-start}.grid,.porto,.harga,.testi,.alurSteps,.layananGrid{grid-template-columns:1fr}.harga-card.pop{transform:none}}
+@media(max-width:700px){.hero h1{font-size:34px}.menu{justify-content:flex-start}.grid,.porto,.harga,.testi,.alurSteps,.layananGrid{grid-template-columns:1fr}.harga-card.pop{transform:none}.kasirBox{flex-direction:column}.kasirBox .kasirImg{width:100%;min-height:180px}.kasirBox .kasirText{padding:20px}.kasirBox .kasirText h2{text-align:center}.kasirBox .kasirText p{text-align:center}}
 </style></head><body>
 <div class="hero"><div>
 <span class="badge">WEBSIAP.ID — WEBSITE SIAP PAKAI</span>
@@ -101,7 +110,15 @@ footer>*{position:relative;z-index:2}footer b{color:#fff}
 <div class="cardImg"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80"><div><div style="font-size:30px">🧾</div><h3>Order Via Aplikasi Kasir</h3><p>Tidak ada checkout ribet. Pembeli pesan di kasir, struk langsung keluar.</p></div></div>
 <div class="cardImg"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80"><div><div style="font-size:30px">📱</div><h3>Sempurna di HP</h3><p>90% pembeli buka dari HP. Foto asli, loading cepat, enak dibuka.</p></div></div>
 </div>
-<br><div class="kasirBox"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80"><h2 style="font-size:26px;color:#fff">🧾 Sistemnya: Website Etalase + Order Via Aplikasi Kasir</h2><p style="margin:10px 0;color:#DDD">Pelanggan <b>lihat foto asli</b> di website → <b>pesan</b> di Aplikasi Kasir → Kamu <b>terima</b> orderan di kasir → <b>kirim struk</b> otomatis. Beres, tanpa perlu balas WA satu-satu.</p></div>
+<br>
+<!-- INI YANG SUDAH DIPERBAIKI: GAMBAR KIRI, TULISAN KANAN, TIDAK TERPOTONG -->
+<div class="kasirBox">
+<div class="kasirImg"></div>
+<div class="kasirText">
+<h2>🧾 Sistemnya: Website Etalase + Order Via Aplikasi Kasir</h2>
+<p>Pelanggan <b style="color:#fff">lihat foto asli</b> di website → <b style="color:#fff">pesan</b> di Aplikasi Kasir → Kamu <b style="color:#fff">terima</b> orderan di kasir → <b style="color:#fff">kirim struk</b> otomatis. Beres, tanpa perlu balas WA satu-satu.</p>
+</div>
+</div>
 <br><div class="dark"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&q=80"><h2>Mau Lihat Contohnya?</h2><p style="color:#DDD;margin:10px 0">Klik menu <b style="color:#D6FF3F">💼 Contoh Kerja</b> di atas, ada 5 website utuh dengan foto asli yang bisa kamu buka & coba!</p><button class="btn" onclick="show('contoh')">Lihat 5 Contoh →</button></div>
 </div>
 
@@ -154,7 +171,7 @@ footer>*{position:relative;z-index:2}footer b{color:#fff}
 </div>
 </div>
 
-<footer><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80"><b>WebSiap.id - Website Siap Pakai Untuk UMKM Indonesia</b><br>Website Etalase Foto Asli + Order Via Aplikasi Kasir<br>Muaraancalung, Kalimantan Timur • WA 0815-2368-7419<br>© 2026 WebSiap.id</footer>
+<footer><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80"><b>WebSiap.id - Website Siap Pakai Untuk UMKM Indonesia</b><br>Website Etalase Foto Asli + Order Via Aplikasi Kasir<br>MBiringkanayya, Makassar • WA 0815-2368-7419<br>© 2026 WebSiap.id</footer>
 <a class="wa-float" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20bikin%20website">💬 Chat WA</a>
 <script>
 function show(id){
