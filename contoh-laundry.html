@@ -1,16 +1,143 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laundry Bersih - Kiloan & Satuan</title><style>body{font-family:Arial;margin:0;background:#EFF6FF}header{background:#16233A;color:#fff;padding:45px 20px;text-align:center}header h1{font-size:32px}.btn{background:#D6FF3F;color:#111;padding:13px 24px;border-radius:30px;text-decoration:none;display:inline-block;font-weight:800;margin-top:12px}.wrap{max-width:700px;margin:auto;padding:20px}.card{background:#fff;padding:18px;border-radius:20px;margin:12px 0;display:flex;justify-content:space-between;align-items:center}input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:10px}#admin{display:none;background:#111;color:#fff;padding:20px;border-radius:20px;margin-top:20px}footer{background:#111;color:#888;text-align:center;padding:20px}</style></head><body>
-<header><p>👕 LAUNDRY BERSIH</p><h1>Laundry Bersih, Wangi, Antar-Jemput Gratis!</h1><p>Buka Setiap Hari 07.00 - 21.00 • Cuci Hari Ini, Besok Selesai • Bayar QRIS / Transfer</p><a class="btn" href="https://wa.me/6281523687419?text=Halo,%20saya%20mau%20order%20laundry">💬 ORDER 1 KLIK VIA WA</a></header>
-<div class="wrap"><h2>💰 Daftar Harga</h2><div id="list"></div>
-<h2>🧺 Hitung & Order Sekarang</h2><div class="card" style="display:block"><label>Berat (Kg)</label><input id="kg" type="number" value="3" oninput="hitung()"><label>Layanan</label><select id="layanan" onchange="hitung()"><option value="7000">Cuci + Setrika - Rp 7.000/Kg</option><option value="17000">Express 3 Jam - Rp 17.000/Kg</option></select><p><b>Total: <span id="total">Rp 21.000</span></b></p><a id="orderBtn" class="btn" style="background:#16233A;color:#fff;width:100%;text-align:center;box-sizing:border-box" href="#">Order Dengan Berat Ini →</a></div>
-<button onclick="document.getElementById('login').style.display='block'" style="padding:10px 18px;border-radius:20px;border:1px solid #ddd;background:#fff">🔐 Login Admin</button>
-<div id="login" style="display:none;background:#fff;padding:18px;border-radius:18px;margin-top:12px"><b>Login Admin Laundry</b><input id="pw" type="password" placeholder="Password: admin123"><button onclick="login()" class="btn">Masuk Admin</button><p id="msg"></p></div>
-<div id="admin"><h3>⚙️ Panel Admin - Laundry</h3><input id="nama" placeholder="Layanan Baru"><input id="harga" type="number" placeholder="Harga"><button onclick="tambah()" class="btn">+ Tambah Layanan</button><p style="margin-top:12px">📦 Order masuk ke WA.</p></div>
-<p style="text-align:center;margin-top:20px"><a href="index.html">← Kembali ke WebSiap.id</a></p></div>
-<footer>Contoh Website oleh WebSiap.id • Mau website laundry seperti ini? WA 0815-2368-7419</footer>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laundry Bersih - Order Via Aplikasi Kasir</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,800;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+body{background:#EFF6FF;color:#141414}
+h1,h2{font-family:'Fraunces',serif}a{text-decoration:none}
+.demoBar{background:#0A2A12;color:#D6FF3F;text-align:center;padding:10px 14px;font-size:12.5px;font-weight:800;position:sticky;top:0;z-index:300}
+.demoBar a{background:#D6FF3F;color:#111;padding:5px 12px;border-radius:20px;margin-left:6px}
+.hero{position:relative;min-height:460px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:#111;padding:40px 20px}
+.hero:before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=1200&q=80') center/cover;opacity:.4}
+.hero>*{position:relative;z-index:2}
+.hero h1{font-size:46px;line-height:1.05;margin:14px 0}.hero h1 span{color:#7DD3FC}
+.hero p{max-width:600px;margin:auto;color:#E5E5E5}
+.btn{display:inline-block;background:#7DD3FC;color:#111;padding:15px 28px;border-radius:30px;font-weight:800;margin-top:18px}
+.promo{background:#7DD3FC;text-align:center;padding:14px 16px;font-weight:800;font-size:14px;color:#111}
+.wrap{max-width:1050px;margin:auto;padding:30px 20px 60px}
+h2{font-size:34px;text-align:center;color:#0A2A12}.sub{text-align:center;color:#888;margin:10px 0 24px}
+.kalkulator{background:#fff;border-radius:24px;padding:24px;text-align:center;border:2px solid #7DD3FC;margin-bottom:28px}
+.kalkulator input{width:120px;padding:13px;border:1px solid #ddd;border-radius:12px;text-align:center;font-size:18px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.card{background:#fff;border-radius:24px;overflow:hidden;border:1px solid #EDE8DD;transition:.3s}.card:hover{transform:translateY(-6px)}
+.card img{width:100%;height:200px;object-fit:cover}
+.card-body{padding:16px;text-align:center}.card-body h3{font-size:17px;color:#0A2A12}.card-body p{font-size:13px;color:#777;margin:6px 0}
+.price{font-size:22px;font-weight:800;margin:8px 0;color:#0A2A12}.price small{font-size:12px;color:#888;font-weight:400;text-decoration:line-through}
+.badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800}.laris{background:#7DD3FC;color:#111}.promoB{background:#D6FF3F;color:#111}.stok{background:#D4EDDA;color:#0A5A1A}
+.btnCard{width:100%;background:#0A2A12;color:#fff;border:0;padding:13px;border-radius:30px;font-weight:800;cursor:pointer;margin-top:10px}
+.kasir{background:#0A2A12;color:#fff;border-radius:28px;padding:28px 20px;margin-top:40px}
+.kasir h2{color:#fff}.kasir h2 span{color:#7DD3FC}
+.kasirItem{background:#fff;color:#111;padding:14px;border-radius:16px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kasirItem button{border:0;background:#eee;width:32px;height:32px;border-radius:50%;font-weight:800;cursor:pointer;font-size:16px}
+.totalBox{background:#7DD3FC;color:#111;padding:18px;border-radius:18px;margin-top:16px;font-weight:800;font-size:18px;display:flex;justify-content:space-between}
+input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px}
+.struk{background:#fff;color:#111;border-radius:18px;padding:22px;margin-top:16px;text-align:center;border:2px dashed #0A2A12}
+.struk pre{white-space:pre-wrap;text-align:left;font-family:monospace;font-size:14px;line-height:1.7}
+.testi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:20px}.testi div{background:#fff;padding:20px;border-radius:20px;border:1px solid #EDE8DD}
+.dark{background:#0A2A12;color:#fff;border-radius:28px;padding:30px 20px;text-align:center;margin-top:40px}
+footer{background:#0A2A12;color:#AAA;text-align:center;padding:28px 20px;font-size:13px}footer b{color:#fff}
+.kasirFloat{position:fixed;bottom:20px;right:20px;z-index:999;background:#0A2A12;color:#7DD3FC;padding:14px 20px;border-radius:50px;font-weight:800;font-size:14px;box-shadow:0 10px 25px rgba(0,0,0,.3);cursor:pointer;border:2px solid #7DD3FC}
+@media(max-width:700px){.hero h1{font-size:32px}.grid,.testi{grid-template-columns:1fr}}
+</style></head><body>
+<div class="demoBar">👀 WEBSITE DEMO - Contoh Laundry <a href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20dibuatkan%20website%20laundry%20seperti%20Laundry%20Bersih">MAU DIBUATKAN? CHAT WA →</a></div>
+<div class="hero"><div>
+<span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);padding:8px 18px;border-radius:30px;font-size:12px;letter-spacing:2px;color:#FFE9A8;font-weight:700">LAUNDRY • ANTAR-JEMPUT GRATIS • BUKA 07.00 - 21.00</span>
+<h1>Laundry Bersih<br><span>Cuci Bersih, Wangi, Cepat.</span></h1>
+<p>Laundry kiloan, satuan, bed cover, sepatu, semua bisa. Pilih layanan di bawah, langsung order di Aplikasi Kasir - tanpa WA, kurir langsung jemput!</p>
+<a class="btn" href="#layanan">👕 LIHAT LAYANAN ↓</a>
+</div></div>
+<div class="promo">🎉 PROMO: Cuci 10kg, GRATIS 1kg! • Antar-Jemput GRATIS Area 3km • Selesai 1 Hari!</div>
+
+<div class="wrap" id="layanan">
+<div class="kalkulator">
+<h2 style="font-size:24px">🧮 Hitung Dulu, Baru Order!</h2><p style="color:#777;margin:8px 0">Masukkan berat cucian kamu:</p>
+<input id="beratHitung" type="number" value="5" oninput="hitung()"> <b>kg</b> x Rp 7.000 = <b id="hasilHitung" style="color:#0A2A12;font-size:22px">Rp 35.000</b>
+<p style="font-size:12px;color:#888;margin-top:8px">* Harga laundry kiloan reguler. Harga final dihitung di kasir setelah ditimbang.</p>
+</div>
+
+<h2>👕 Layanan Kami</h2><p class="sub">Foto asli, harga jujur. Klik Tambah Ke Kasir untuk order.</p>
+<div class="grid">
+
+<div class="card"><img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=600&q=80"><div class="card-body"><span class="badge laris">🔥 PALING LARIS</span><h3>Laundry Kiloan Reguler</h3><p>Cuci + setrika, wangi, rapi. Selesai 2 hari.</p><div class="price">Rp 7.000 <small>/ kg</small></div><span class="badge stok">● Ready Hari Ini</span><button class="btnCard" onclick="tambah('Laundry Kiloan Reguler (per kg)',7000)">➕ ORDER DI KASIR</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=600&q=80"><div class="card-body"><span class="badge promoB">⚡ EXPRESS</span><h3>Laundry Express 1 Hari</h3><p>Butuh cepat? Selesai 1 hari, cuci + setrika + lipat rapi.</p><div class="price">Rp 12.000 <small>/ kg</small></div><span class="badge stok">● Ready Hari Ini</span><button class="btnCard" onclick="tambah('Laundry Express 1 Hari (per kg)',12000)">➕ ORDER DI KASIR</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=600&q=80"><div class="card-body"><h3>Bed Cover / Selimut</h3><p>Bed cover, selimut tebal, gorden. Cuci khusus, tidak rusak.</p><div class="price">Rp 25.000 <small>/ pcs</small></div><span class="badge stok">● Ready Hari Ini</span><button class="btnCard" onclick="tambah('Bed Cover / Selimut (per pcs)',25000)">➕ ORDER DI KASIR</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&q=80"><div class="card-body"><h3>Cuci Sepatu</h3><p>Sepatu sneakers, kulit, kanvas. Bersih seperti baru.</p><div class="price">Rp 30.000 <small>/ pasang</small></div><span class="badge stok">● Ready Hari Ini</span><button class="btnCard" onclick="tambah('Cuci Sepatu (per pasang)',30000)">➕ ORDER DI KASIR</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80"><div class="card-body"><h3>Setrika Saja</h3><p>Sudah dicuci di rumah? Kami setrika + lipat rapi + wangi.</p><div class="price">Rp 5.000 <small>/ kg</small></div><span class="badge stok">● Ready Hari Ini</span><button class="btnCard" onclick="tambah('Setrika Saja (per kg)',5000)">➕ ORDER DI KASIR</button></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=600&q=80"><div class="card-body"><h3>Karpet / Boneka</h3><p>Karpet, boneka besar, bantal. Cuci khusus, kering sempurna.</p><div class="price">Rp 35.000 <small>/ pcs</small></div><span class="badge stok">● Booking H-1</span><button class="btnCard" onclick="tambah('Karpet / Boneka (per pcs)',35000)">➕ ORDER DI KASIR</button></div></div>
+
+</div>
+
+<div class="kasir" id="kasir">
+<h2>🧾 Aplikasi Kasir - <span>Laundry Bersih</span></h2>
+<p style="text-align:center;color:#AAA;margin-top:8px">Coba tambah layanan di atas, isi alamat jemput, pilih pembayaran, lalu order di sini!</p>
+<div id="kasirList"><p style="text-align:center;color:#AAA;margin:20px 0">Order masih kosong. Pilih layanan di atas dulu ya!</p></div>
+<div id="kasirForm" style="display:none">
+<input id="namaPembeli" placeholder="Nama Kamu - Contoh: Ibu Sari">
+<input id="alamatPembeli" placeholder="Alamat Jemput - Contoh: Jl. Contoh No. 5, Muaraancalung">
+<select id="jemput"><option value="Dijemput Kurir - Gratis 3km">🛵 Dijemput Kurir - GRATIS 3km</option><option value="Antar Sendiri ke Toko">🏪 Antar Sendiri ke Toko</option></select>
+<select id="jadwalJemput"><option value="Hari Ini - 10.00">📅 Hari Ini - Jam 10.00</option><option value="Hari Ini - 14.00">📅 Hari Ini - Jam 14.00</option><option value="Hari Ini - 16.00">📅 Hari Ini - Jam 16.00</option><option value="Besok - 09.00">📅 Besok - Jam 09.00</option><option value="Besok - 14.00">📅 Besok - Jam 14.00</option></select>
+<select id="metodeBayar"><option value="Bayar Saat Jemput - Tunai">💵 Bayar Saat Dijemput - Tunai</option><option value="QRIS">📱 QRIS</option><option value="Transfer">🏦 Transfer Bank</option><option value="Bayar Saat Diantar">💵 Bayar Saat Diantar</option></select>
+<div class="totalBox"><span>TOTAL (Estimasi):</span><span id="totalBayar">Rp 0</span></div>
+<p style="font-size:12px;color:#AAA;text-align:center">* Total final dihitung setelah ditimbang di toko. Kalau beda, kasir hubungi kamu dulu.</p>
+<button class="btn" style="width:100%;background:#7DD3FC;color:#111" onclick="bayar()">✅ ORDER DI KASIR SEKARANG</button>
+</div>
+<div id="strukBox" class="struk" style="display:none"><h3>🧾 ORDER BERHASIL!</h3><pre id="strukIsi"></pre><p style="font-size:13px;color:#666">Simpan bukti ini. Kurir akan datang sesuai jadwal jemput!</p><button class="btn" style="background:#111;color:#fff" onclick="resetKasir()">👕 ORDER LAGI</button></div>
+</div>
+
+<h2 style="margin-top:40px">⭐ Kata Pelanggan</h2><div class="testi"><div><b>★★★★★</b><p>"Order lewat kasir enak, tidak perlu WA. Kurir datang tepat waktu, cucian wangi banget."</p><b>- Ibu Sari, Muaraancalung</b></div><div><b>★★★★★</b><p>"Express 1 hari beneran jadi! Baju buat besok langsung bisa dipakai."</p><b>- Andi, Sangatta</b></div><div><b>★★★★★</b><p>"Sepatu saya seperti baru lagi. Harga di website sama persis."</p><b>- Rizky, Mahasiswa</b></div></div>
+
+<div class="dark"><h2>Mau Punya Website Laundry + Aplikasi Kasir Seperti Ini?</h2><p style="color:#AAA;margin:10px 0">Pelanggan order langsung di aplikasi kasir, kurir langsung jemput, kamu tidak perlu balas WA satu-satu lagi.</p><a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20dibuatkan%20website%20laundry%20+%20aplikasi%20kasir%20seperti%20Laundry%20Bersih">💬 MAU DIBUATKAN? CHAT WA →</a></div>
+</div>
+<footer><b>Laundry Bersih - WEBSITE DEMO</b><br>Contoh Website Laundry + Aplikasi Kasir by WebSiap.id<br>Jl. Contoh No. 12, Muaraancalung • Buka 07.00 - 21.00 • © 2026</footer>
+<div class="kasirFloat" onclick="document.getElementById('kasir').scrollIntoView({behavior:'smooth'})">🧾 Kasir (<span id="jmlKasir">0</span>) • <span id="totalFloat">Rp 0</span></div>
 <script>
-let data=JSON.parse(localStorage.getItem('laundry_data'))||[{n:'Cuci + Setrika Kiloan',h:7000,s:'/ Kg'},{n:'Cuci Setrika Satuan (Kemeja)',h:15000,s:''},{n:'Bed Cover / Selimut',h:35000,s:''},{n:'Karpet',h:45000,s:''}];
-function render(){document.getElementById('list').innerHTML=data.map(p=>`<div class="card"><div><b>${p.n}</b><br><span style="color:#2563EB;font-weight:800">Rp ${p.h.toLocaleString('id-ID')}${p.s}</span></div><a class="btn" style="background:#111;color:#fff" href="https://wa.me/6281523687419?text=Halo,%20saya%20mau%20order%20${encodeURIComponent(p.n)}">Order</a></div>`).join('');localStorage.setItem('laundry_data',JSON.stringify(data));}
-function hitung(){let kg=parseInt(document.getElementById('kg').value)||0;let h=parseInt(document.getElementById('layanan').value);let total=kg*h;document.getElementById('total').innerText='Rp '+total.toLocaleString('id-ID');document.getElementById('orderBtn').href='https://wa.me/6281523687419?text=Halo,%20saya%20mau%20order%20laundry%20'+kg+'%20Kg,%20total%20Rp%20'+total;}
-function login(){if(document.getElementById('pw').value==='admin123'){document.getElementById('admin').style.display='block';document.getElementById('msg').innerText='Berhasil login!';}else{document.getElementById('msg').innerText='Password salah!';}}
-function tambah(){let n=document.getElementById('nama').value;let h=parseInt(document.getElementById('harga').value);if(!n||!h)return alert('Isi nama & harga!');data.push({n,h,s:''});render();alert('Layanan ditambah!');}
-render();hitung();</script></body></html>
+var keranjang=[];
+function rupiah(n){return 'Rp '+n.toLocaleString('id-ID')}
+function hitung(){var kg=document.getElementById('beratHitung').value||0;document.getElementById('hasilHitung').innerText=rupiah(kg*7000);}
+function tambah(nama,harga){
+var ada=keranjang.find(x=>x.nama==nama);
+if(ada){ada.qty++}else{keranjang.push({nama:nama,harga:harga,qty:1})}
+renderKasir();
+document.getElementById('kasir').scrollIntoView({behavior:'smooth'});
+}
+function ubahQty(i,delta){
+keranjang[i].qty+=delta;
+if(keranjang[i].qty<=0) keranjang.splice(i,1);
+renderKasir();
+}
+function renderKasir(){
+var total=0; var jml=0; var html='';
+keranjang.forEach((item,i)=>{
+var sub=item.harga*item.qty; total+=sub; jml+=item.qty;
+html+='<div class="kasirItem"><div><b>'+item.nama+'</b><br><small>'+rupiah(item.harga)+' x '+item.qty+' = '+rupiah(sub)+'</small></div><div><button onclick="ubahQty('+i+',-1)">-</button> <b>'+item.qty+'</b> <button onclick="ubahQty('+i+',1)">+</button></div></div>';
+});
+if(!keranjang.length) html='<p style="text-align:center;color:#AAA;margin:20px 0">Order masih kosong. Pilih layanan di atas dulu ya!</p>';
+document.getElementById('kasirList').innerHTML=html;
+document.getElementById('totalBayar').innerText=rupiah(total);
+document.getElementById('totalFloat').innerText=rupiah(total);
+document.getElementById('jmlKasir').innerText=jml;
+document.getElementById('kasirForm').style.display=keranjang.length?'block':'none';
+}
+function bayar(){
+var nama=document.getElementById('namaPembeli').value||'Pelanggan';
+var alamat=document.getElementById('alamatPembeli').value||'Antar ke Toko';
+var jemput=document.getElementById('jemput').value;
+var jadwal=document.getElementById('jadwalJemput').value;
+var metode=document.getElementById('metodeBayar').value;
+var total=0; var isi='LAUNDRY BERSIH\nJl. Contoh No. 12, Muaraancalung\n------------------------------\nPelanggan: '+nama+'\nAlamat Jemput: '+alamat+'\nLayanan: '+jemput+'\nJadwal Jemput: '+jadwal+'\nMetode: '+metode+'\n------------------------------\n';
+keranjang.forEach(item=>{var sub=item.harga*item.qty; total+=sub; isi+=item.nama+'\n  '+rupiah(item.harga)+' x '+item.qty+' = '+rupiah(sub)+'\n';});
+isi+='------------------------------\nTOTAL (Estimasi): '+rupiah(total)+'\n------------------------------\nOrder berhasil!\nKurir akan datang sesuai jadwal.';
+document.getElementById('strukIsi').innerText=isi;
+document.getElementById('strukBox').style.display='block';
+document.getElementById('kasirForm').style.display='none';
+window.scrollTo(0,document.getElementById('kasir').offsetTop);
+}
+function resetKasir(){keranjang=[];renderKasir();document.getElementById('strukBox').style.display='none';}
+hitung();
+</script>
+</body></html>
