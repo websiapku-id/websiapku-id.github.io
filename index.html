@@ -1,76 +1,53 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WebSiap.id - Website Keren 1-2 Hari Jadi</title>
+<title>WebSiapku - Jasa Pembuatan Website UMKM Siap 1-2 Hari</title>
+<meta name="description" content="Jasa pembuatan website untuk UMKM, toko, cafe, salon, laundry. Siap 1-2 hari, mulai Rp299 ribu, gratis domain paket Bisnis. Konsultasi gratis.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,800;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
-/* === PERBAIKAN 1: BACKGROUND KIRI-KANAN JADI GRADIENT, TIDAK POLOS LAGI === */
-body{
-background:
-radial-gradient(circle at 0% 0%, rgba(214,255,63,.35) 0%, transparent 40%),
-radial-gradient(circle at 100% 20%, rgba(125,211,252,.35) 0%, transparent 40%),
-radial-gradient(circle at 0% 80%, rgba(255,215,0,.25) 0%, transparent 40%),
-linear-gradient(180deg,#FFFBEA 0%,#FAF7F1 30%,#EFFAF0 70%,#FFF8E1 100%);
-color:#141414;
-min-height:100vh;
-}
+body{background:radial-gradient(circle at 0% 0%,rgba(214,255,63,.35) 0%,transparent 40%),radial-gradient(circle at 100% 20%,rgba(125,211,252,.35) 0%,transparent 40%),radial-gradient(circle at 0% 80%,rgba(255,215,0,.25) 0%,transparent 40%),linear-gradient(180deg,#FFFBEA 0%,#FAF7F1 30%,#EFFAF0 70%,#FFF8E1 100%);color:#141414;min-height:100vh}
 h1,h2{font-family:'Fraunces',serif}a{text-decoration:none}
 .hero{position:relative;min-height:600px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:#111;padding:50px 20px}
 .hero:before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=80') center/cover;opacity:.45}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.25) 50%,rgba(0,0,0,.75))}
 .hero>*{position:relative;z-index:2}
 .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);padding:9px 20px;border-radius:30px;font-size:12px;letter-spacing:3px;color:#FFE9A8;font-weight:700}
-.hero h1{font-size:58px;line-height:1.02;margin:20px 0 12px}
-.hero h1 i{color:#D6FF3F}.hero h1 span{color:#FFD700}
+.hero h1{font-size:58px;line-height:1.02;margin:20px 0 12px}.hero h1 i{color:#D6FF3F}.hero h1 span{color:#FFD700}
 .hero p{max-width:640px;margin:auto;color:#F0F0F0;font-size:18px}
-.btn{display:inline-block;background:#D6FF3F;color:#111;padding:16px 30px;border-radius:30px;font-weight:800;margin-top:20px}
+.btn{display:inline-block;background:#D6FF3F;color:#111;padding:16px 30px;border-radius:30px;font-weight:800;margin-top:20px;border:0;cursor:pointer}
 .btn2{display:inline-block;background:rgba(255,255,255,.18);border:1px solid #fff;color:#fff;padding:16px 30px;border-radius:30px;font-weight:800;margin:20px 0 0 10px}
+.mulai{margin-top:16px;color:#FFE9A8;font-weight:700}
 .stats{display:flex;justify-content:center;gap:10px;margin-top:26px;flex-wrap:wrap}
 .stats div{background:rgba(255,255,255,.95);color:#111;padding:12px 18px;border-radius:18px;min-width:130px}.stats b{font-size:20px;display:block}.stats span{font-size:12px;color:#666}
 .trustbar{background:linear-gradient(90deg,#D6FF3F,#FFD700,#7DD3FC);text-align:center;padding:12px 16px;font-weight:800;font-size:13px;color:#111}
 .menu{position:sticky;top:0;z-index:99;background:rgba(20,20,20,.95);padding:12px 10px;display:flex;gap:8px;overflow-x:auto;justify-content:center;box-shadow:0 10px 25px rgba(0,0,0,.2)}
 .menu button{white-space:nowrap;border:0;background:#2A2A2A;color:#fff;padding:12px 20px;border-radius:30px;font-weight:700;cursor:pointer;font-size:14px}
-.menu button.active{background:#D6FF3F;color:#111}
-.menu button span{margin-right:4px}
-/* WRAP JUGA PAKAI GRADIENT BIAR NYAMBUNG */
+.menu button.active{background:#D6FF3F;color:#111}.menu button span{margin-right:4px}
 .wrap{max-width:1100px;margin:auto;padding:40px 20px 60px;min-height:420px;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.15) 30%,rgba(255,255,255,.65));border-radius:28px;margin-top:20px;box-shadow:0 10px 40px rgba(0,0,0,.06)}
 .page{display:none;animation:fade .4s ease}.page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 h2{font-size:38px;text-align:center;line-height:1.1}h2 i{color:#C9A86A}.sub{text-align:center;color:#777;margin:10px 0 24px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
-.cardImg{position:relative;border-radius:24px;overflow:hidden;min-height:260px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 10px 25px rgba(0,0,0,.15)}
-.cardImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cardImg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.85))}
-.cardImg>div{position:relative;z-index:2;padding:20px;text-align:left}
-.cardImg h3{font-size:20px}.cardImg p{font-size:13px;color:#DDD;margin-top:6px}
-.layananGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
-.layananCard{position:relative;border-radius:24px;overflow:hidden;min-height:220px;display:flex;align-items:flex-end;color:#fff}
-.layananCard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.layananCard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.88))}
-.layananCard>div{position:relative;z-index:2;padding:18px;text-align:left}
-.porto{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid,.layananGrid,.porto,.harga,.testi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.cardImg,.layananCard{position:relative;border-radius:24px;overflow:hidden;min-height:260px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.layananCard{min-height:220px}
+.cardImg img,.layananCard img,.porto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cardImg:after,.layananCard:after,.porto a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.85))}
+.cardImg>div,.layananCard>div{position:relative;z-index:2;padding:20px;text-align:left}
+.cardImg h3{font-size:20px}.cardImg p,.layananCard p{font-size:13px;color:#DDD;margin-top:6px}
 .porto a{position:relative;border-radius:24px;overflow:hidden;display:block;color:#fff;min-height:280px}
-.porto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.porto a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.9))}
 .porto-body{position:relative;z-index:2;padding:18px;text-align:center;margin-top:140px}.porto-body p{font-size:13px;color:#DDD;margin:6px 0 10px}.porto-body span{display:inline-block;background:#D6FF3F;color:#111;padding:10px 20px;border-radius:30px;font-weight:700;font-size:14px}
-.harga{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 .harga-card{position:relative;border-radius:24px;padding:28px 20px;text-align:center;overflow:hidden;background:#fff;border:1px solid #EDE8DD}
 .harga-card.pop{background:#141414;color:#FAF7F1;transform:scale(1.03);border:2px solid #C9A86A}
 .harga-card.pop:before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80') center/cover;opacity:.18}
 .harga-card>*{position:relative;z-index:2}
 .harga-card h3{font-size:32px;margin:8px 0;font-family:'Fraunces',serif}.harga-card.pop h3{color:#D6FF3F}
 .harga-card ul{list-style:none;text-align:left;margin:16px 0;line-height:2.1;font-size:14px}.harga-card .btn{width:100%;text-align:center}
-.testi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.testi div{background:#fff;padding:22px;border-radius:22px;border:1px solid #EDE8DD}.testi img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:3px solid #D6FF3F;margin-bottom:10px}.testi b{color:#C9A86A}
+.testi div{background:#fff;padding:22px;border-radius:22px;border:1px solid #EDE8DD;line-height:1.6}
 .dark{position:relative;border-radius:28px;padding:45px 20px;text-align:center;overflow:hidden;color:#fff}
 .dark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dark:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.72)}
 .dark>*{position:relative;z-index:2}.dark h2{color:#fff}
-/* === PERBAIKAN 2: BACKGROUND SISTEMNYA DIGANTI GAMBAR BARU, TIDAK TERPOTONG === */
-.kasirBox{
-position:relative;border-radius:24px;padding:0;overflow:hidden;color:#fff;margin-top:20px;
-background:linear-gradient(135deg,#0A2A12,#14532D);
-display:flex;align-items:center;min-height:220px;
-}
-.kasirBox .kasirImg{flex:1;min-height:220px;background:url('https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=1000&q=80') center/cover no-repeat;}
+.kasirBox{position:relative;border-radius:24px;overflow:hidden;color:#fff;margin-top:20px;background:linear-gradient(135deg,#0A2A12,#14532D);display:flex;align-items:center;min-height:220px}
+.kasirBox .kasirImg{flex:1;min-height:220px;background:url('https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=1000&q=80') center/cover no-repeat}
 .kasirBox .kasirText{flex:1.2;padding:28px 24px;text-align:left}
 .kasirBox .kasirText h2{font-size:26px;text-align:left;color:#fff;line-height:1.2}
 .kasirBox .kasirText p{color:#DDD;margin-top:10px;font-size:14px;line-height:1.6}
@@ -80,48 +57,41 @@ footer{position:relative;text-align:center;padding:35px 20px;font-size:13px;line
 footer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.15}
 footer>*{position:relative;z-index:2}footer b{color:#fff}
 .wa-float{position:fixed;bottom:20px;right:20px;z-index:999;background:#25D366;color:#fff;padding:12px 18px;border-radius:50px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;box-shadow:0 10px 25px rgba(0,0,0,.3)}
-@media(max-width:700px){.hero h1{font-size:34px}.menu{justify-content:flex-start}.grid,.porto,.harga,.testi,.alurSteps,.layananGrid{grid-template-columns:1fr}.harga-card.pop{transform:none}.kasirBox{flex-direction:column}.kasirBox .kasirImg{width:100%;min-height:180px}.kasirBox .kasirText{padding:20px}.kasirBox .kasirText h2{text-align:center}.kasirBox .kasirText p{text-align:center}}
+@media(max-width:700px){.hero h1{font-size:34px}.menu{justify-content:flex-start}.grid,.porto,.harga,.testi,.alurSteps,.layananGrid{grid-template-columns:1fr}.harga-card.pop{transform:none}.kasirBox{flex-direction:column}.kasirBox .kasirImg{width:100%;min-height:180px}.kasirBox .kasirText{padding:20px}.kasirBox .kasirText h2,.kasirBox .kasirText p{text-align:center}}
 </style></head><body>
 <div class="hero"><div>
-<span class="badge">WEBSIAP.ID — WEBSITE SIAP PAKAI</span>
+<span class="badge">WEBSIAPKU — WEBSITE SIAP PAKAI</span>
 <h1>Website Keren Untuk<br>Usaha Kamu, <i>Siap</i> <span>1-2 Hari.</span></h1>
-<p>Tidak perlu ribet. Ceritakan usaha kamu, kami yang buatkan. apapun usahanya, semua bisa. perkenalkan usaha kamu di dunia digital kami siap membantu.</p>
-<a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20bikin%20website">💬 KONSULTASI GRATIS</a>
+<p>Ceritakan usahamu, kami buatkan websitenya. Tanpa ribet, tanpa perlu paham teknologi. Cocok untuk UMKM, toko, bengkel, dan jasa.</p>
+<a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiapku,%20saya%20mau%20bikin%20website">💬 KONSULTASI GRATIS</a>
 <a class="btn2" href="#" onclick="show('harga');return false">Lihat Harga ↓</a>
-<div class="stats"><div><b>50+</b><span>Website Dibuat</span></div><div><b>1-2 Hari</b><span>Proses Cepat</span></div><div><b>⭐ 4.9/5</b><span>Rating</span></div><div><b>100%</b><span>Garansi Revisi</span></div></div>
+<div class="mulai">Mulai Rp299 ribu, sekali bayar, tanpa biaya bulanan</div>
+<div class="stats"><div><b>5</b><span>Contoh Siap Dicoba</span></div><div><b>1-2 Hari</b><span>Proses Cepat</span></div><div><b>Garansi</b><span>Revisi</span></div><div><b>Gratis</b><span>Konsultasi</span></div></div>
 </div></div>
 <div class="trustbar">🎉 PROMO BULAN INI: GRATIS Domain .com 1 Tahun Untuk Paket Bisnis • GRATIS Setting Aplikasi Kasir • Tanpa Biaya Bulanan</div>
-
 <div class="menu">
 <button id="btn-home" class="active" onclick="show('home')"><span>🏠</span> Home</button>
 <button id="btn-layanan" onclick="show('layanan')"><span>🛍️</span> Layanan</button>
 <button id="btn-contoh" onclick="show('contoh')"><span>💼</span> Contoh Kerja</button>
 <button id="btn-harga" onclick="show('harga')"><span>💰</span> Harga</button>
 <button id="btn-cara" onclick="show('cara')"><span>📲</span> Cara Pesan</button>
-<button id="btn-testi" onclick="show('testi')"><span>⭐</span> Testimoni</button>
+<button id="btn-testi" onclick="show('testi')"><span>⭐</span> Pelanggan Pertama</button>
 <button id="btn-kontak" onclick="show('kontak')"><span>💬</span> Kontak</button>
 </div>
-
 <div class="wrap">
 <div id="home" class="page active">
-<h2>Kenapa Harus <i>WebSiap?</i></h2><p class="sub">Usaha kamu ditampilkan dengan foto asli, bukan template polos. Pelanggan langsung percaya!</p>
+<h2>Kenapa Harus <i>WebSiapku?</i></h2><p class="sub">Usaha kamu ditampilkan dengan foto asli, bukan template polos. Pelanggan langsung percaya!</p>
 <div class="grid">
-<div class="cardImg"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"><div><div style="font-size:30px">⚡</div><h3>Super Cepat</h3><p>Jadi 1-2 hari, bukan 2 minggu. Langsung bisa jualan.</p></div></div>
-<div class="cardImg"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80"><div><div style="font-size:30px">🧾</div><h3>Order Via Aplikasi Kasir</h3><p>Tidak ada checkout ribet. Pembeli pesan di kasir, struk langsung keluar.</p></div></div>
+<div class="cardImg"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80"><div><div style="font-size:30px">⚡</div><h3>Super Cepat</h3><p>Jadi 1-2 hari, bukan 2 minggu. Langsung bisa jualan.</p></div></div>
+<div class="cardImg"><img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=800&q=80"><div><div style="font-size:30px">🧾</div><h3>Order Via Aplikasi Kasir</h3><p>Tidak ada checkout ribet. Pembeli pesan di kasir, struk langsung keluar.</p></div></div>
 <div class="cardImg"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80"><div><div style="font-size:30px">📱</div><h3>Sempurna di HP</h3><p>90% pembeli buka dari HP. Foto asli, loading cepat, enak dibuka.</p></div></div>
-</div>
-<br>
-<!-- INI YANG SUDAH DIPERBAIKI: GAMBAR KIRI, TULISAN KANAN, TIDAK TERPOTONG -->
-<div class="kasirBox">
-<div class="kasirImg"></div>
-<div class="kasirText">
+</div><br>
+<div class="kasirBox"><div class="kasirImg"></div><div class="kasirText">
 <h2>🧾 Sistemnya: Website Etalase + Order Via Aplikasi Kasir</h2>
 <p>Pelanggan <b style="color:#fff">lihat foto asli</b> di website → <b style="color:#fff">pesan</b> di Aplikasi Kasir → Kamu <b style="color:#fff">terima</b> orderan di kasir → <b style="color:#fff">kirim struk</b> otomatis. Beres, tanpa perlu balas WA satu-satu.</p>
+</div></div><br>
+<div class="dark"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&q=80"><h2>Mau Lihat Contohnya?</h2><p style="color:#DDD;margin:10px 0">Klik menu <b style="color:#D6FF3F">💼 Contoh Kerja</b> di atas, ada 5 website utuh yang bisa kamu buka dan coba!</p><button class="btn" onclick="show('contoh')">Lihat 5 Contoh →</button></div>
 </div>
-</div>
-<br><div class="dark"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&q=80"><h2>Mau Lihat Contohnya?</h2><p style="color:#DDD;margin:10px 0">Klik menu <b style="color:#D6FF3F">💼 Contoh Kerja</b> di atas, ada 5 website utuh dengan foto asli yang bisa kamu buka & coba!</p><button class="btn" onclick="show('contoh')">Lihat 5 Contoh →</button></div>
-</div>
-
 <div id="layanan" class="page">
 <h2>Website Untuk <i>Semua Usaha</i></h2><p class="sub">Setiap usaha ditampilkan dengan foto aslinya, bukan warna polos</p>
 <div class="layananGrid">
@@ -131,48 +101,44 @@ footer>*{position:relative;z-index:2}footer b{color:#fff}
 <div class="layananCard"><img src="https://images.unsplash.com/photo-1565019011521-b0575cbb57c8?w=600&q=80"><div><h3>🕋 Travel Umroh</h3><p>Paket foto Ka'bah asli, jadwal, testimoni jamaah</p></div></div>
 <div class="layananCard"><img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=600&q=80"><div><h3>👕 Laundry</h3><p>Harga kiloan foto asli, antar-jemput, order 1 klik kasir</p></div></div>
 <div class="layananCard"><img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80"><div><h3>🏠 Kos / Kontrakan</h3><p>Foto kamar asli, harga, pesan via kasir</p></div></div>
-</div>
-</div>
-
+</div></div>
 <div id="contoh" class="page">
-<h2>Contoh Hasil <i>Kerja Kami</i></h2><p class="sub">Klik untuk buka website utuhnya. Semua dengan foto asli & aplikasi kasir!</p>
+<h2>Contoh Hasil <i>Kerja Kami</i></h2><p class="sub">Klik untuk buka website utuhnya. Ini contoh tampilan yang bisa dibuatkan untuk usahamu.</p>
 <div class="porto">
-<a href="contoh-toko.html"><img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=600&q=80"><div class="porto-body"><b>🛍️ Toko Berkah Jaya</b><p>Toko Sembako • Katalog Foto Asli + Kasir • ⭐ 4.9</p><span>Lihat Contoh →</span></div></a>
-<a href="contoh-cafe.html"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80"><div class="porto-body"><b>☕ Cafe Senja</b><p>Cafe • Menu Foto Asli + Kasir • ⭐ 5.0</p><span>Lihat Contoh →</span></div></a>
-<a href="contoh-salon.html"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80"><div class="porto-body"><b>✂️ Barbershop Fahmi</b><p>Salon • Layanan Foto Asli + Kasir • ⭐ 4.8</p><span>Lihat Contoh →</span></div></a>
-<a href="contoh-umroh.html"><img src="https://images.unsplash.com/photo-1565019011521-b0575cbb57c8?w=600&q=80"><div class="porto-body"><b>🕋 Travel Umroh Berkah</b><p>Umroh • Paket Foto Asli + Kasir • ⭐ 4.9</p><span>Lihat Contoh →</span></div></a>
-<a href="contoh-laundry.html"><img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=600&q=80"><div class="porto-body"><b>👕 Laundry Bersih</b><p>Laundry • Harga Foto Asli + Kasir • ⭐ 4.9</p><span>Lihat Contoh →</span></div></a>
-<a href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20bikin%20website%20custom"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80"><div class="porto-body"><b>✨ Usaha Kamu Disini</b><p>Jadi Berikutnya?</p><span>Buat Punya Kamu →</span></div></a>
-</div>
-</div>
-
+<a href="contoh-toko.html"><img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=600&q=80"><div class="porto-body"><b>🛍️ Toko Berkah Jaya</b><p>Contoh Toko Sembako • Katalog + Kasir</p><span>Lihat Contoh →</span></div></a>
+<a href="contoh-cafe.html"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80"><div class="porto-body"><b>☕ Cafe Senja</b><p>Contoh Cafe • Menu + Kasir</p><span>Lihat Contoh →</span></div></a>
+<a href="contoh-salon.html"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80"><div class="porto-body"><b>✂️ Barbershop</b><p>Contoh Salon • Layanan + Kasir</p><span>Lihat Contoh →</span></div></a>
+<a href="contoh-umroh.html"><img src="https://images.unsplash.com/photo-1565019011521-b0575cbb57c8?w=600&q=80"><div class="porto-body"><b>🕋 Travel Umroh Berkah</b><p>Contoh Umroh • Paket + Kasir</p><span>Lihat Contoh →</span></div></a>
+<a href="contoh-laundry.html"><img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=600&q=80"><div class="porto-body"><b>👕 Laundry Bersih</b><p>Contoh Laundry • Harga + Kasir</p><span>Lihat Contoh →</span></div></a>
+<a href="https://wa.me/6281523687419?text=Halo%20WebSiapku,%20saya%20mau%20bikin%20website%20custom"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80"><div class="porto-body"><b>✨ Usaha Kamu Disini</b><p>Jadi Berikutnya?</p><span>Buat Punya Kamu →</span></div></a>
+</div></div>
 <div id="harga" class="page">
 <h2>Harga Jujur, <i>Kualitas Premium</i></h2><p class="sub">Sekali bayar, milik kamu selamanya. Tanpa biaya bulanan. Order via Aplikasi Kasir.</p>
 <div class="harga">
-<div class="harga-card"><p>BASIC</p><h3>Rp 299.000</h3><p style="color:#777;font-size:13px">Untuk usaha baru mulai online</p><ul><li>✅ 1 Halaman Website Premium</li><li>✅ Foto Asli Usaha Kamu</li><li>✅ Tombol Aplikasi Kasir</li><li>✅ Katalog / Menu / Layanan</li><li>✅ Desain HP + Laptop</li><li>✅ Jadi 1-2 Hari</li><li>✅ Revisi 1x</li></ul><a class="btn" style="background:#111;color:#fff" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20Paket%20Basic%20Rp%20299.000.%20Usaha%20saya:">Pilih Basic Via WA</a></div>
-<div class="harga-card pop"><p>BISNIS • PALING LARIS</p><h3>Rp 749.000</h3><p style="opacity:.8;font-size:13px">Untuk usaha serius jualan</p><ul><li>✅ Hingga 3 Halaman</li><li>✅ Galeri Foto Asli Lengkap</li><li>✅ Google Maps & Tombol Kasir</li><li>✅ Desain Custom Brand</li><li>✅ GRATIS Domain .com 1 Tahun</li><li>✅ Jadi 1-2 Hari</li><li>✅ Revisi 2x + Bonus Promosi</li></ul><a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20Paket%20Bisnis%20Rp%20749.000.%20Usaha%20saya:">Pilih Bisnis Via WA</a></div>
-<div class="harga-card"><p>PREMIUM</p><h3>Rp 1.499.000</h3><p style="color:#777;font-size:13px">Untuk brand yang mau terlihat besar</p><ul><li>✅ Hingga 5 Halaman</li><li>✅ Semua Fitur Bisnis</li><li>✅ Logo & Warna Custom</li><li>✅ SEO Dasar Google</li><li>✅ Setting Aplikasi Kasir Lengkap</li><li>✅ Prioritas Pengerjaan</li><li>✅ Revisi 3x + Support 30 Hari</li></ul><a class="btn" style="background:#111;color:#fff" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20Paket%20Premium%20Rp%201.499.000.%20Usaha%20saya:">Pilih Premium Via WA</a></div>
-</div>
-</div>
-
+<div class="harga-card"><p>BASIC</p><h3>Rp 299.000</h3><p style="color:#777;font-size:13px">Untuk usaha baru mulai online</p><ul><li>✅ 1 Halaman Website Premium</li><li>✅ Foto Asli Usaha Kamu</li><li>✅ Tombol Aplikasi Kasir</li><li>✅ Katalog / Menu / Layanan</li><li>✅ Desain HP + Laptop</li><li>✅ Jadi 1-2 Hari</li><li>✅ Revisi 1x</li></ul><a class="btn" style="background:#111;color:#fff" href="https://wa.me/6281523687419?text=Halo%20WebSiapku,%20saya%20mau%20Paket%20Basic%20Rp%20299.000.%20Usaha%20saya:">Pilih Basic Via WA</a></div>
+<div class="harga-card pop"><p>BISNIS • PALING LARIS</p><h3>Rp 749.000</h3><p style="opacity:.8;font-size:13px">Untuk usaha serius jualan</p><ul><li>✅ Hingga 3 Halaman</li><li>✅ Galeri Foto Asli Lengkap</li><li>✅ Google Maps & Tombol Kasir</li><li>✅ Desain Custom Brand</li><li>✅ GRATIS Domain .com 1 Tahun</li><li>✅ Jadi 1-2 Hari</li><li>✅ Revisi 2x + Bonus Promosi</li></ul><a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiapku,%20saya%20mau%20Paket%20Bisnis%20Rp%20749.000.%20Usaha%20saya:">Pilih Bisnis Via WA</a></div>
+<div class="harga-card"><p>PREMIUM</p><h3>Rp 1.499.000</h3><p style="color:#777;font-size:13px">Untuk brand yang mau terlihat besar</p><ul><li>✅ Hingga 5 Halaman</li><li>✅ Semua Fitur Bisnis</li><li>✅ Logo & Warna Custom</li><li>✅ SEO Dasar Google</li><li>✅ Setting Aplikasi Kasir Lengkap</li><li>✅ Prioritas Pengerjaan</li><li>✅ Revisi 3x + Support 30 Hari</li></ul><a class="btn" style="background:#111;color:#fff" href="https://wa.me/6281523687419?text=Halo%20WebSiapku,%20saya%20mau%20Paket%20Premium%20Rp%201.499.000.%20Usaha%20saya:">Pilih Premium Via WA</a></div>
+</div></div>
 <div id="cara" class="page">
-<h2>Cara Pesan - <i>Gampang Banget!</i></h2><p class="sub">Tidak perlu order di website. Semua lewat kasir & WA seperti chat biasa.</p>
-<div class="alurSteps"><div><b>1.</b><br><b>Chat WA</b><p>Klik tombol WA, ceritakan usaha kamu: toko, cafe, kos, atau jasa?</p></div><div><b>2.</b><br><b>Kirim Foto Asli</b><p>Kirim nama usaha, foto asli usaha kamu, harga, & nomor WA.</p></div><div><b>3.</b><br><b>Kami Buatkan Demo</b><p>1-2 hari jadi dengan foto asli kamu. Kamu cek dulu, revisi kalau kurang.</p></div><div><b>4.</b><br><b>Website Tayang!</b><p>Pelanggan lihat foto asli usaha kamu, pesan via Aplikasi Kasir.</p></div></div>
-<br><div class="dark"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80"><h2>Siap Mulai?</h2><p style="color:#DDD;margin:10px 0">Chat sekarang, besok website kamu sudah bisa dibuka pembeli!</p><a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20bikin%20website">💬 MULAI CHAT WA →</a></div>
+<h2>Cara Pesan - <i>Gampang Banget!</i></h2><p class="sub">Tidak perlu order di website. Semua lewat kasir dan WA seperti chat biasa.</p>
+<div class="alurSteps"><div><b>1.</b><br><b>Chat WA</b><p>Klik tombol WA, ceritakan usaha kamu: toko, cafe, kos, atau jasa?</p></div><div><b>2.</b><br><b>Kirim Foto Asli</b><p>Kirim nama usaha, foto asli usaha kamu, harga, dan nomor WA.</p></div><div><b>3.</b><br><b>Kami Buatkan Demo</b><p>1-2 hari jadi dengan foto asli kamu. Kamu cek dulu, revisi kalau kurang.</p></div><div><b>4.</b><br><b>Website Tayang!</b><p>Pelanggan lihat foto asli usaha kamu, pesan via Aplikasi Kasir.</p></div></div><br>
+<div class="dark"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80"><h2>Siap Mulai?</h2><p style="color:#DDD;margin:10px 0">Chat sekarang, besok website kamu sudah bisa dibuka pembeli!</p><a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiapku,%20saya%20mau%20bikin%20website">💬 MULAI CHAT WA →</a></div>
 </div>
-
 <div id="testi" class="page">
-<h2>Kata Mereka Yang <i>Sudah Pakai</i></h2><p class="sub">Bukan kami yang bilang, tapi pelanggan kami dengan foto asli mereka</p>
-<div class="testi"><div><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80"><b>★★★★★</b><p>"Baru 2 hari website jadi, langsung ada yang chat mau pesan. Sekarang pelanggan tinggal kirim link, tidak perlu jelasin panjang lebar. Fotonya asli, jadi langsung percaya!"</p><p style="margin-top:10px"><b>- Ibu Sari, Toko Sembako - Muaraancalung</b></p></div><div><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80"><b>★★★★★</b><p>"Cafe saya jadi kelihatan mahal. Pelanggan baru datang dari Google, pesan meja langsung via kasir. Foto menunya asli, bikin ngiler!"</p><p style="margin-top:10px"><b>- Mas Andi, Cafe Senja - Sangatta</b></p></div><div><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80"><b>★★★★★</b><p>"Pelayanan cepat, ramah, revisi langsung dibetulin. Orderan laundry sekarang masuk kasir rapi, tinggal catat, struk langsung keluar."</p><p style="margin-top:10px"><b>- Pak Budi, Laundry Bersih - Samarinda</b></p></div></div>
+<h2>Jadi <i>Pelanggan Pertama</i> Kami</h2><p class="sub">Kami baru membuka layanan ini secara resmi, jadi belum ada testimoni. Sebagai gantinya, pelanggan pertama dapat keuntungan ini:</p>
+<div class="testi">
+<div><b>🎁 Harga Promo</b><p>Gratis domain .com 1 tahun untuk Paket Bisnis dan gratis setting aplikasi kasir.</p></div>
+<div><b>👀 Lihat Dulu, Baru Bayar Penuh</b><p>Demo websitemu dibuatkan dulu. Kamu cek dan revisi sebelum website tayang.</p></div>
+<div><b>⭐ Testimonimu Tampil Disini</b><p>Usaha dan foto aslimu kami tampilkan sebagai pelanggan pertama, gratis promosi tambahan.</p></div>
+</div><br>
+<div style="text-align:center"><a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiapku,%20saya%20mau%20jadi%20pelanggan%20pertama">💬 Ambil Promo Pelanggan Pertama</a></div>
 </div>
-
 <div id="kontak" class="page">
-<div class="dark"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&q=80"><h2>Siap Bawa Usaha Kamu <i>Naik Kelas?</i></h2><p style="color:#DDD;margin:12px 0">Chat sekarang, besok website kamu sudah bisa dibuka pembeli!</p><a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20bikin%20website%20untuk%20usaha%20saya">💬 CHAT SEKARANG - GRATIS KONSULTASI</a><p style="font-size:13px;margin-top:14px;color:#CCC">Tanya-tanya dulu juga boleh, tanpa komitmen<br>Balas cepat 07.00 - 21.00 WIB<br>Muaraancalung, Kalimantan Timur • WA 0815-2368-7419</p></div>
+<div class="dark"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&q=80"><h2>Siap Bawa Usaha Kamu <i>Naik Kelas?</i></h2><p style="color:#DDD;margin:12px 0">Chat sekarang, besok website kamu sudah bisa dibuka pembeli!</p><a class="btn" href="https://wa.me/6281523687419?text=Halo%20WebSiapku,%20saya%20mau%20bikin%20website%20untuk%20usaha%20saya">💬 CHAT SEKARANG - GRATIS KONSULTASI</a><p style="font-size:13px;margin-top:14px;color:#CCC">Tanya-tanya dulu juga boleh, tanpa komitmen<br>Balas cepat 07.00 - 21.00 WIB<br>Melayani online ke seluruh Indonesia • WA 0815-2368-7419</p></div>
 </div>
 </div>
-
-<footer><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80"><b>WebSiap.id - Website Siap Pakai Untuk UMKM Indonesia</b><br>Website Etalase Foto Asli + Order Via Aplikasi Kasir<br>MBiringkanayya, Makassar • WA 0815-2368-7419<br>© 2026 WebSiap.id</footer>
-<a class="wa-float" href="https://wa.me/6281523687419?text=Halo%20WebSiap,%20saya%20mau%20bikin%20website">💬 Chat WA</a>
+<footer><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80"><b>WebSiapku - Website Siap Pakai Untuk UMKM Indonesia</b><br>Website Etalase Foto Asli + Order Via Aplikasi Kasir<br>Melayani online ke seluruh Indonesia • WA 0815-2368-7419<br>© 2026 WebSiapku</footer>
+<a class="wa-float" href="https://wa.me/6281523687419?text=Halo%20WebSiapku,%20saya%20mau%20bikin%20website">💬 Chat WA</a>
 <script>
 function show(id){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
