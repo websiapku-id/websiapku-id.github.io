@@ -7,87 +7,129 @@
 <meta name="description" content="Jasa buat website di Makassar untuk UMKM, warung, toko, laundry, dan jasa. Mulai Rp899 ribu, terima beres, tombol WhatsApp langsung, siap ditemukan di Google.">
 <link rel="canonical" href="https://websiapku.com/jasa-buat-website-makassar.html">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{color:#1f2937;line-height:1.6}
-header{background:#0f766e;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{color:#1f2937;line-height:1.65;background:#f8fafc}
+header{position:sticky;top:0;z-index:10;background:rgba(6,60,55,.95);backdrop-filter:blur(6px);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
 header a{color:#fff;text-decoration:none;font-weight:bold}
-.hero{background:#ecfdf5;padding:56px 20px;text-align:center}
-.hero h1{font-size:32px;line-height:1.25;margin-bottom:14px}
-.hero p{max-width:640px;margin:0 auto 24px}
-.btn{display:inline-block;background:#25d366;color:#fff;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:bold}
-section{padding:44px 20px;max-width:960px;margin:auto}
-h2{text-align:center;margin-bottom:24px;font-size:26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{border:1px solid #e5e7eb;border-radius:14px;padding:22px}
-.card.pop{border:2px solid #0f766e}
-.price{font-size:28px;font-weight:bold;color:#0f766e;margin:10px 0}
-.card ul{margin:12px 0 18px 18px}
-.faq p{margin-bottom:16px}
-footer{background:#111827;color:#fff;text-align:center;padding:24px 20px}
+.logo{font-size:20px}.logo span{color:#5eead4}
+.hero{color:#fff;text-align:center;padding:90px 20px 80px;background:linear-gradient(rgba(4,47,46,.72),rgba(4,47,46,.55)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Makassar%20Sulawesi%20Pantai%20Losari.jpg?width=1600') center/cover no-repeat}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);padding:6px 16px;border-radius:999px;font-size:14px;margin-bottom:18px}
+.hero h1{font-size:38px;line-height:1.2;max-width:760px;margin:0 auto 16px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.hero h1 span{color:#fbbf24}
+.hero p{max-width:640px;margin:0 auto 28px;font-size:17px}
+.btn{display:inline-block;background:#25d366;color:#fff;padding:15px 32px;border-radius:999px;text-decoration:none;font-weight:bold;font-size:17px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.btn:hover{background:#1eb856}
+.strip{background:#0f766e;color:#fff;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;padding:16px 20px;font-weight:bold;text-align:center}
+section{padding:52px 20px;max-width:1020px;margin:auto}
+h2{text-align:center;margin-bottom:10px;font-size:28px;color:#064e4a}
+.sub{text-align:center;color:#64748b;max-width:620px;margin:0 auto 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.card img{width:100%;height:180px;object-fit:cover;display:block}
+.card .isi{padding:20px}
+.card h3{color:#0f766e;margin-bottom:8px}
+.harga{background:#ecfdf5}
+.paket{background:#fff;border-radius:16px;padding:28px 24px;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:center;position:relative}
+.paket.pop{border:3px solid #f59e0b;transform:scale(1.03)}
+.tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#f59e0b;color:#fff;padding:4px 18px;border-radius:999px;font-size:13px;font-weight:bold;white-space:nowrap}
+.price{font-size:32px;font-weight:bold;color:#0f766e;margin:12px 0 4px}
+.paket ul{list-style:none;margin:16px 0 22px;text-align:left}
+.paket li{padding:6px 0 6px 28px;position:relative}
+.paket li:before{content:'✓';position:absolute;left:4px;color:#25d366;font-weight:bold}
+.faq{background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.faq p{margin-bottom:18px}
+.cta{color:#fff;text-align:center;border-radius:20px;padding:56px 24px;background:linear-gradient(rgba(4,47,46,.78),rgba(4,47,46,.68)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Kawasan_Pantai_Losari_2.jpg?width=1400') center/cover no-repeat}
+.cta h2{color:#fff}
+footer{background:#111827;color:#cbd5e1;text-align:center;padding:28px 20px;font-size:14px}
 footer a{color:#5eead4}
-.wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;padding:14px 20px;border-radius:999px;text-decoration:none;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.wa{position:fixed;right:16px;bottom:16px;z-index:10;background:#25d366;color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:bold;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+@media(max-width:600px){.hero h1{font-size:29px}.paket.pop{transform:none}}
 </style>
 </head>
 <body>
 <header>
-<a href="/">WebSiapKu</a>
+<a class="logo" href="/">WebSiap<span>Ku</span></a>
 <a href="https://wa.me/6281523687419?text=Halo%2C%20saya%20dari%20Makassar%2C%20mau%20tanya%20buat%20website">Chat WhatsApp</a>
 </header>
 
 <div class="hero">
-<h1>Jasa Buat Website Makassar untuk UMKM</h1>
-<p>Warung coto, toko oleh-oleh, laundry, bengkel, salon, sampai jasa travel di Makassar sekarang dicari orang lewat Google dan HP. Kami bantu usahamu punya website sendiri yang rapi, cepat dibuka, dan langsung terhubung ke WhatsApp kamu. Terima beres, kamu tinggal terima chat dari calon pembeli.</p>
+<div class="badge">Untuk UMKM Makassar, Gowa, dan Maros</div>
+<h1>Jasa Buat Website <span>Makassar</span> untuk UMKM</h1>
+<p>Warung coto, toko oleh-oleh, laundry, bengkel, salon, sampai jasa travel sekarang dicari orang lewat Google dan HP. Kami bantu usahamu punya website sendiri yang rapi, cepat dibuka, dan langsung terhubung ke WhatsApp kamu.</p>
 <a class="btn" href="https://wa.me/6281523687419?text=Halo%2C%20saya%20dari%20Makassar%2C%20mau%20tanya%20buat%20website">Tanya Dulu, Gratis</a>
 </div>
 
+<div class="strip">
+<span>Mulai Rp899 ribu</span><span>Terima beres</span><span>Tombol WhatsApp langsung</span><span>Didaftarkan ke Google</span>
+</div>
+
 <section>
-<h2>Kenapa Usaha di Makassar Butuh Website?</h2>
+<h2>Cocok untuk Usaha Apa Saja?</h2>
+<p class="sub">Selama pelangganmu mencari lewat HP, website ini bekerja untukmu, bahkan saat tokomu sudah tutup.</p>
 <div class="grid">
-<div class="card"><h3>Ditemukan di Google</h3><p>Orang yang baru tiba di Makassar atau lagi cari jasa di sekitar Panakkukang, Tamalate, dan Biringkanaya biasanya buka Google dulu, bukan keliling jalan.</p></div>
-<div class="card"><h3>Lebih Dipercaya</h3><p>Punya alamat website sendiri bikin usahamu terlihat serius, apalagi untuk pesanan besar, catering, dan kerja sama dengan kantor atau hotel.</p></div>
-<div class="card"><h3>Order Masuk ke WhatsApp</h3><p>Setiap halaman ada tombol WhatsApp. Pengunjung klik, langsung chat kamu. Tidak perlu aplikasi tambahan.</p></div>
+<div class="card">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pisang_epe.jpg?width=800" alt="Kuliner khas Makassar">
+<div class="isi"><h3>Kuliner dan Warung</h3><p>Menu, harga, dan tombol pesan tampil jelas. Orang yang cari coto, konro, atau pisang epe di Google bisa langsung chat kamu.</p></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="Toko dan usaha retail">
+<div class="isi"><h3>Toko dan Oleh-oleh</h3><p>Katalog produk dengan foto dan harga, tiap produk ada tombol pesan ke WhatsApp. Cocok untuk toko di Somba Opu dan sekitarnya.</p></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=800&q=80" alt="Usaha laundry dan jasa">
+<div class="isi"><h3>Laundry dan Jasa</h3><p>Daftar harga, area layanan, dan jam buka tampil rapi. Pelanggan di Panakkukang, Tamalate, dan Biringkanaya gampang menemukanmu.</p></div>
+</div>
 </div>
 </section>
 
-<section>
+<section class="harga" style="max-width:none">
+<div style="max-width:1020px;margin:auto">
 <h2>Pilihan Paket</h2>
+<p class="sub">Harga jasa pembuatan, sekali bayar. Domain .com atas nama usahamu sekitar Rp150 ribu per tahun, jadi milikmu sendiri.</p>
 <div class="grid">
-<div class="card">
+<div class="paket">
 <h3>Starter</h3><div class="price">Rp899 ribu</div>
 <ul><li>1 halaman profil usaha</li><li>Tombol WhatsApp dan peta lokasi</li><li>Galeri foto usaha</li><li>Selesai 3 sampai 5 hari</li></ul>
 <a class="btn" href="https://wa.me/6281523687419?text=Halo%2C%20saya%20mau%20paket%20Starter%20website%20Makassar">Ambil Starter</a>
 </div>
-<div class="card pop">
-<h3>Bisnis, Paling Laris</h3><div class="price">Rp1.499.000</div>
+<div class="paket pop">
+<div class="tag">PALING LARIS</div>
+<h3>Bisnis</h3><div class="price">Rp1.499.000</div>
 <ul><li>Sampai 5 halaman</li><li>Halaman layanan dan harga</li><li>Tombol WhatsApp di semua halaman</li><li>Didaftarkan ke Google</li><li>Selesai 5 sampai 7 hari</li></ul>
 <a class="btn" href="https://wa.me/6281523687419?text=Halo%2C%20saya%20mau%20paket%20Bisnis%20website%20Makassar">Ambil Bisnis</a>
 </div>
-<div class="card">
+<div class="paket">
 <h3>Katalog</h3><div class="price">Rp2.499.000</div>
-<ul><li>Katalog produk dengan foto dan harga</li><li>Tombol pesan per produk ke WhatsApp</li><li>Cocok untuk toko oleh-oleh, fashion, dan kuliner</li><li>Selesai 7 sampai 10 hari</li></ul>
+<ul><li>Katalog produk, foto, dan harga</li><li>Tombol pesan per produk</li><li>Cocok untuk toko dan kuliner</li><li>Selesai 7 sampai 10 hari</li></ul>
 <a class="btn" href="https://wa.me/6281523687419?text=Halo%2C%20saya%20mau%20paket%20Katalog%20website%20Makassar">Ambil Katalog</a>
 </div>
 </div>
-<p style="text-align:center;margin-top:18px">Harga di atas adalah jasa pembuatan. Domain .com atas nama usahamu sekitar Rp150 ribu per tahun, dibayar terpisah dan jadi milikmu sendiri.</p>
+</div>
 </section>
 
-<section class="faq">
+<section>
 <h2>Sering Ditanyakan</h2>
+<p class="sub">Masih ragu? Ini yang paling sering ditanyakan pemilik usaha.</p>
+<div class="faq">
 <p><strong>Saya gaptek, bisa?</strong><br>Bisa. Kamu cukup kirim foto usaha, daftar harga, dan nomor WhatsApp. Sisanya kami yang urus.</p>
 <p><strong>Bayarnya bagaimana?</strong><br>DP 50 persen di awal, sisanya setelah website jadi dan kamu lihat hasilnya.</p>
 <p><strong>Usaha saya di Gowa atau Maros, bisa?</strong><br>Bisa, pengerjaan full online lewat WhatsApp. Makassar, Gowa, Maros, Takalar, semua dilayani.</p>
 <p><strong>Berapa lama sampai muncul di Google?</strong><br>Website langsung online setelah jadi. Muncul di pencarian Google biasanya beberapa hari sampai beberapa minggu, kami bantu daftarkan.</p>
+</div>
 </section>
 
-<section style="text-align:center">
+<section>
+<div class="cta">
 <h2>Siap Bikin Usahamu Ditemukan Orang Makassar?</h2>
-<p style="margin-bottom:20px">Chat saja dulu, ceritakan usahamu. Konsultasi gratis, tidak wajib langsung pesan.</p>
+<p style="margin-bottom:24px">Chat saja dulu, ceritakan usahamu. Konsultasi gratis, tidak wajib langsung pesan.</p>
 <a class="btn" href="https://wa.me/6281523687419?text=Halo%2C%20saya%20dari%20Makassar%2C%20mau%20konsultasi%20website">Chat WhatsApp Sekarang</a>
+</div>
 </section>
 
 <footer>
 <p>WebSiapKu, jasa buat website untuk UMKM Makassar dan seluruh Indonesia.</p>
 <p><a href="/">Kembali ke Beranda</a></p>
+<p style="margin-top:10px;font-size:12px;color:#94a3b8">Foto Pantai Losari dan pisang epe: Wikimedia Commons. Foto usaha: Unsplash.</p>
 </footer>
 
 <a class="wa" href="https://wa.me/6281523687419?text=Halo%2C%20saya%20dari%20Makassar%2C%20mau%20tanya%20buat%20website">WhatsApp</a>
